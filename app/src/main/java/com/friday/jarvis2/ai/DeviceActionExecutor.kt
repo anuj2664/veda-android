@@ -11,7 +11,9 @@ import android.media.AudioManager
 import android.net.Uri
 import android.os.Build
 import android.provider.AlarmClock
+import android.provider.ContactsContract
 import android.provider.Settings
+import androidx.core.content.ContextCompat
 import com.friday.jarvis2.service.JarvisNotificationService
 
 object DeviceActionExecutor {
@@ -175,6 +177,59 @@ object DeviceActionExecutor {
             }
             context.startActivity(intent)
             Result.success("Opened email composer for $to (user confirmation required to hit send).")
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
+
+    fun makeCall(context: Context, target: String): Result<String> {
+        return try {
+            val cleaned = target.trim()
+            if (cleaned.isEmpty()) {
+                return Result.failure(IllegalArgumentException("Contact name or phone number is required."))
+            }
+            var dialNumber = cleaned.filter { it.isDigit() || it == '+' }
+            var displayLabel = cleaned
+            if (dialNumber.length < 3) {
+                val hasContacts = ContextCompat.checkSelfPermission(
+                    context,
+                    android.Manifest.permission.READ_CONTACTS
+                ) == PackageManager.PERMISSION_GRANTED
+                if (hasContacts) {
+                    val cursor = context.contentResolver.query(
+                        ContactsContract.CommonDataKinds.Phone.CONTENT_URI,
+                        arrayOf(
+                            ContactsContract.CommonDataKinds.Phone.DISPLAY_NAME,
+                            ContactsContract.CommonDataKinds.Phone.NUMBER
+                        ),
+                        "${ContactsContract.CommonDataKinds.Phone.DISPLAY_NAME} LIKE ?",
+                        arrayOf("%$cleaned%"),
+                        null
+                    )
+                    cursor?.use {
+                        if (it.moveToFirst()) {
+                            displayLabel = it.getString(0) ?: cleaned
+                            dialNumber = it.getString(1).orEmpty().filter { ch -> ch.isDigit() || ch == '+' }
+                        }
+                    }
+                }
+            }
+            if (dialNumber.length < 3) {
+                return Result.failure(IllegalStateException("Could not find phone number for '$cleaned'."))
+            }
+            val canDirectCall = ContextCompat.checkSelfPermission(
+                context,
+                android.Manifest.permission.CALL_PHONE
+            ) == PackageManager.PERMISSION_GRANTED
+            val action = if (canDirectCall) Intent.ACTION_CALL else Intent.ACTION_DIAL
+            val callIntent = Intent(action, Uri.parse("tel:$dialNumber")).apply {
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            }
+            context.startActivity(callIntent)
+            Result.success(
+                if (canDirectCall) "Calling $displayLabel ($dialNumber) now, sir."
+                else "Opened dialer for $displayLabel ($dialNumber)."
+            )
         } catch (e: Exception) {
             Result.failure(e)
         }

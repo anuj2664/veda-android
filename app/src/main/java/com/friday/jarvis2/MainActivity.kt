@@ -26,8 +26,11 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Call
 import androidx.compose.material.icons.filled.CheckCircle
@@ -37,10 +40,12 @@ import androidx.compose.material.icons.filled.Send
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Slider
@@ -108,10 +113,13 @@ private fun JarvisRootApp(viewModel: JarvisViewModel) {
         AppStep.SPLASH -> SplashScreen()
         AppStep.API_KEY -> ApiKeySetupScreen(
             initialKey = viewModel.getSavedApiKey(),
+            selectedModel = uiState.selectedModel,
+            availableModels = uiState.availableModels,
             verifying = uiState.verifyingKey,
             statusMessage = uiState.statusMessage,
-            onVerifyAndSave = { key ->
-                viewModel.verifyAndSaveApiKey(key) {
+            onSelectModel = viewModel::selectModel,
+            onVerifyAndSave = { key, model ->
+                viewModel.verifyAndSaveApiKey(key, model) {
                     step = AppStep.PERMISSIONS
                 }
             }
@@ -157,7 +165,12 @@ private fun JarvisRootApp(viewModel: JarvisViewModel) {
                         onToggleVoice = viewModel::toggleVoiceControl,
                         onToggleAutoAnswer = viewModel::toggleAutoAnswer,
                         onToggleWhatsapp = viewModel::toggleWhatsappReply,
-                        onSendCommand = viewModel::sendCommand
+                        onSendCommand = viewModel::sendCommand,
+                        onConfirmPending = viewModel::confirmPendingAction,
+                        onCancelPending = viewModel::cancelPendingAction,
+                        onGoodFeedback = viewModel::recordGoodFeedback,
+                        onTeachRule = viewModel::teachCorrectionRule,
+                        onStartCore = viewModel::startCoreService
                     )
                     HomeTab.CALLS -> CallLogsScreen(callLogs, onClearAll = viewModel::clearCallLogs)
                     HomeTab.PERMISSIONS -> PermissionsWizardScreen(showContinueButton = false, onContinue = {})
@@ -165,7 +178,9 @@ private fun JarvisRootApp(viewModel: JarvisViewModel) {
                         state = uiState,
                         initialKey = viewModel.getSavedApiKey(),
                         onUpdateDelay = viewModel::updateDelaySeconds,
-                        onVerifyKey = { key -> viewModel.verifyAndSaveApiKey(key) {} }
+                        onSelectModel = viewModel::selectModel,
+                        onRefreshModels = { viewModel.refreshModels() },
+                        onVerifyKey = { key -> viewModel.verifyAndSaveApiKey(key, uiState.selectedModel) {} }
                     )
                 }
             }
@@ -203,27 +218,32 @@ private fun SplashScreen() {
 @Composable
 private fun ApiKeySetupScreen(
     initialKey: String,
+    selectedModel: String,
+    availableModels: List<String>,
     verifying: Boolean,
     statusMessage: String,
-    onVerifyAndSave: (String) -> Unit
+    onSelectModel: (String) -> Unit,
+    onVerifyAndSave: (String, String) -> Unit
 ) {
     var apiKey by remember { mutableStateOf(initialKey) }
+    var modelDraft by remember(selectedModel) { mutableStateOf(selectedModel) }
 
     Column(
         modifier = Modifier
             .fillMaxSize()
             .background(JarvisColors.VoidBg)
+            .verticalScroll(rememberScrollState())
             .padding(24.dp),
         verticalArrangement = Arrangement.Center
     ) {
         Text("Step 1: Gemini API Key", color = JarvisColors.ArcCyan, fontSize = 24.sp, fontWeight = FontWeight.Bold)
         Spacer(modifier = Modifier.height(8.dp))
         Text(
-            "Enter your Google Gemini API key. It is stored securely on-device using EncryptedSharedPreferences (AES-256).",
+            "Enter your Google Gemini API key. Supports all Gemini 2.5+ models with automatic fallback.",
             color = JarvisColors.TextMuted,
             fontSize = 14.sp
         )
-        Spacer(modifier = Modifier.height(24.dp))
+        Spacer(modifier = Modifier.height(20.dp))
         OutlinedTextField(
             value = apiKey,
             onValueChange = { apiKey = it },
@@ -232,11 +252,34 @@ private fun ApiKeySetupScreen(
             singleLine = true,
             modifier = Modifier.fillMaxWidth()
         )
+        Spacer(modifier = Modifier.height(14.dp))
+        Text("Preferred Model (auto-falls back if unavailable)", color = JarvisColors.TextPrimary, fontSize = 12.sp)
+        Spacer(modifier = Modifier.height(6.dp))
+        LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            items(availableModels) { model ->
+                FilterChip(
+                    selected = modelDraft == model,
+                    onClick = {
+                        modelDraft = model
+                        onSelectModel(model)
+                    },
+                    label = { Text(model, fontSize = 11.sp) }
+                )
+            }
+        }
+        Spacer(modifier = Modifier.height(10.dp))
+        OutlinedTextField(
+            value = modelDraft,
+            onValueChange = { modelDraft = it },
+            label = { Text("Or enter custom model ID (e.g. gemini-3.5-flash-lite)") },
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth()
+        )
         Spacer(modifier = Modifier.height(12.dp))
         Text(statusMessage, color = JarvisColors.IceBlue, fontSize = 12.sp)
-        Spacer(modifier = Modifier.height(20.dp))
+        Spacer(modifier = Modifier.height(18.dp))
         Button(
-            onClick = { onVerifyAndSave(apiKey) },
+            onClick = { onVerifyAndSave(apiKey, modelDraft) },
             enabled = !verifying && apiKey.isNotBlank(),
             colors = ButtonDefaults.buttonColors(containerColor = JarvisColors.ArcCyan),
             modifier = Modifier.fillMaxWidth().height(50.dp)
@@ -370,21 +413,29 @@ private fun DashboardScreen(
     onToggleVoice: (Boolean) -> Unit,
     onToggleAutoAnswer: (Boolean) -> Unit,
     onToggleWhatsapp: (Boolean) -> Unit,
-    onSendCommand: (String) -> Unit
+    onSendCommand: (String) -> Unit,
+    onConfirmPending: () -> Unit,
+    onCancelPending: () -> Unit,
+    onGoodFeedback: () -> Unit,
+    onTeachRule: (String) -> Unit,
+    onStartCore: () -> Unit
 ) {
     var inputText by remember { mutableStateOf("") }
+    var showTeachBox by remember { mutableStateOf(false) }
+    var teachText by remember { mutableStateOf("") }
 
     Column(
         modifier = Modifier
             .fillMaxSize()
+            .verticalScroll(rememberScrollState())
             .padding(20.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Text("Jarvis 2.0", color = JarvisColors.TextPrimary, fontSize = 24.sp, fontWeight = FontWeight.Bold)
-        Text("Created by Friday | Powered by Google Cloud", color = JarvisColors.TextMuted, fontSize = 12.sp)
-        Spacer(modifier = Modifier.height(16.dp))
+        Text("Veda", color = JarvisColors.TextPrimary, fontSize = 24.sp, fontWeight = FontWeight.Bold)
+        Text("Say 'Veda' anytime · 24/7 Active Assistant", color = JarvisColors.TextMuted, fontSize = 12.sp)
+        Spacer(modifier = Modifier.height(14.dp))
 
-        ArcReactorOrb(state = state.orbState, size = 190.dp)
+        ArcReactorOrb(state = state.orbState, size = 180.dp)
         Spacer(modifier = Modifier.height(10.dp))
         Text(
             text = state.lastAssistantReply,
@@ -392,27 +443,100 @@ private fun DashboardScreen(
             fontSize = 13.sp,
             modifier = Modifier.padding(horizontal = 8.dp)
         )
-        Spacer(modifier = Modifier.height(16.dp))
 
+        if (state.pendingAction != null) {
+            Spacer(modifier = Modifier.height(10.dp))
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(JarvisColors.GlassSurface, RoundedCornerShape(14.dp))
+                    .border(1.dp, JarvisColors.AmberWarn, RoundedCornerShape(14.dp))
+                    .padding(12.dp)
+            ) {
+                Text(state.pendingAction.promptText, color = JarvisColors.TextPrimary, fontSize = 13.sp)
+                Spacer(modifier = Modifier.height(8.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Button(
+                        onClick = onConfirmPending,
+                        colors = ButtonDefaults.buttonColors(containerColor = JarvisColors.ArcCyan)
+                    ) {
+                        Text("Confirm", color = Color(0xFF020617))
+                    }
+                    OutlinedButton(onClick = onCancelPending) {
+                        Text("Cancel", color = JarvisColors.AmberWarn)
+                    }
+                }
+            }
+        }
+
+        Spacer(modifier = Modifier.height(10.dp))
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            OutlinedButton(onClick = onGoodFeedback) {
+                Text(
+                    if (state.accuracyPercent != null) "Good (${state.accuracyPercent}%)" else "Good",
+                    color = JarvisColors.EmeraldOk,
+                    fontSize = 11.sp
+                )
+            }
+            OutlinedButton(onClick = { showTeachBox = !showTeachBox }) {
+                Text("Teach Fix (${state.learnedRulesCount})", color = JarvisColors.ArcCyan, fontSize = 11.sp)
+            }
+            if (!coreRunning) {
+                Button(
+                    onClick = onStartCore,
+                    colors = ButtonDefaults.buttonColors(containerColor = JarvisColors.ArcCyan)
+                ) {
+                    Text("Start 24/7", color = Color(0xFF020617), fontSize = 11.sp)
+                }
+            }
+        }
+
+        if (showTeachBox) {
+            Spacer(modifier = Modifier.height(8.dp))
+            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+                OutlinedTextField(
+                    value = teachText,
+                    onValueChange = { teachText = it },
+                    placeholder = { Text("Galti batayein, Veda yaad rakhegi...") },
+                    singleLine = true,
+                    modifier = Modifier.weight(1f)
+                )
+                TextButton(
+                    onClick = {
+                        onTeachRule(teachText)
+                        teachText = ""
+                        showTeachBox = false
+                    }
+                ) {
+                    Text("Save", color = JarvisColors.ArcCyan)
+                }
+            }
+        }
+
+        Spacer(modifier = Modifier.height(14.dp))
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            StatusBox("Gemini AI", if (state.geminiConnected) "Connected" else "Offline", Modifier.weight(1f))
-            StatusBox("Service", if (coreRunning) "Active" else "Standby", Modifier.weight(1f))
+            StatusBox("Gemini", if (state.geminiConnected) "Online" else "Offline", Modifier.weight(1f))
+            StatusBox("24/7 Core", if (coreRunning) "Active" else "Standby", Modifier.weight(1f))
             StatusBox("Auto-Call", if (state.autoAnswerCalls) "ON" else "OFF", Modifier.weight(1f))
         }
 
-        Spacer(modifier = Modifier.height(16.dp))
-        ToggleRow("Voice Control", state.voiceControl, onToggleVoice)
+        Spacer(modifier = Modifier.height(14.dp))
+        ToggleRow("Voice Control ('Veda')", state.voiceControl, onToggleVoice)
         Spacer(modifier = Modifier.height(8.dp))
         ToggleRow("Auto-Answer Calls", state.autoAnswerCalls, onToggleAutoAnswer)
         Spacer(modifier = Modifier.height(8.dp))
         ToggleRow("WhatsApp Smart Reply", state.whatsappReply, onToggleWhatsapp)
 
-        Spacer(modifier = Modifier.weight(1f))
+        Spacer(modifier = Modifier.height(16.dp))
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
             OutlinedTextField(
                 value = inputText,
                 onValueChange = { inputText = it },
-                placeholder = { Text("Ask Jarvis or give command...") },
+                placeholder = { Text("Say 'Veda' or give command...") },
                 singleLine = true,
                 modifier = Modifier.weight(1f)
             )
@@ -494,11 +618,64 @@ private fun SettingsScreen(
     state: DashboardUiState,
     initialKey: String,
     onUpdateDelay: (Int) -> Unit,
+    onSelectModel: (String) -> Unit,
+    onRefreshModels: () -> Unit,
     onVerifyKey: (String) -> Unit
 ) {
     var keyDraft by remember { mutableStateOf(initialKey) }
-    Column(modifier = Modifier.fillMaxSize().padding(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+    var customModelDraft by remember(state.selectedModel) { mutableStateOf(state.selectedModel) }
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(20.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp)
+    ) {
         Text("Settings", color = JarvisColors.ArcCyan, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(JarvisColors.GlassSurface, RoundedCornerShape(14.dp))
+                .border(1.dp, JarvisColors.CyanBorder, RoundedCornerShape(14.dp))
+                .padding(16.dp)
+        ) {
+            Text("Gemini Model (2.5+ & All Available)", color = JarvisColors.TextPrimary, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+            Spacer(modifier = Modifier.height(4.dp))
+            Text("Active: ${state.selectedModel}", color = JarvisColors.IceBlue, fontSize = 12.sp)
+            Spacer(modifier = Modifier.height(10.dp))
+            LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                items(state.availableModels) { model ->
+                    FilterChip(
+                        selected = state.selectedModel == model,
+                        onClick = { onSelectModel(model) },
+                        label = { Text(model, fontSize = 11.sp) }
+                    )
+                }
+            }
+            Spacer(modifier = Modifier.height(10.dp))
+            OutlinedTextField(
+                value = customModelDraft,
+                onValueChange = { customModelDraft = it },
+                label = { Text("Custom Gemini Model ID") },
+                singleLine = true,
+                modifier = Modifier.fillMaxWidth()
+            )
+            Spacer(modifier = Modifier.height(8.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Button(
+                    onClick = { onSelectModel(customModelDraft) },
+                    colors = ButtonDefaults.buttonColors(containerColor = JarvisColors.ArcCyan)
+                ) {
+                    Text("Use Model", color = Color(0xFF020617))
+                }
+                OutlinedButton(
+                    onClick = onRefreshModels,
+                    enabled = !state.loadingModels
+                ) {
+                    Text(if (state.loadingModels) "Loading..." else "Fetch Live Models", color = JarvisColors.ArcCyan)
+                }
+            }
+        }
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -535,6 +712,10 @@ private fun SettingsScreen(
                 colors = ButtonDefaults.buttonColors(containerColor = JarvisColors.ArcCyan)
             ) {
                 Text("Verify & Update Key", color = Color(0xFF020617))
+            }
+            if (state.statusMessage.isNotBlank()) {
+                Spacer(modifier = Modifier.height(8.dp))
+                Text(state.statusMessage, color = JarvisColors.IceBlue, fontSize = 12.sp)
             }
         }
     }

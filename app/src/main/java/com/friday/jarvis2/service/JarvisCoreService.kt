@@ -18,6 +18,7 @@ import com.friday.jarvis2.JarvisApplication
 import com.friday.jarvis2.MainActivity
 import com.friday.jarvis2.ai.FemaleVoiceHelper
 import com.friday.jarvis2.ai.GeminiHelper
+import com.friday.jarvis2.ai.PendingAction
 import com.friday.jarvis2.ai.QuickReplyEngine
 import com.friday.jarvis2.data.JarvisPreferences
 import kotlinx.coroutines.CoroutineScope
@@ -39,6 +40,7 @@ class JarvisCoreService : Service() {
     private var speechRecognizer: SpeechRecognizer? = null
     private var femaleVoice: FemaleVoiceHelper? = null
     private var isAwaitingCommand = false
+    private var pendingAction: PendingAction? = null
 
     override fun onCreate() {
         super.onCreate()
@@ -69,7 +71,7 @@ class JarvisCoreService : Service() {
     }
 
     private fun startForegroundSafely() {
-        val notification = buildStickyNotification("Jarvis 2.0 is active and listening...")
+        val notification = buildStickyNotification("Say 'Veda' anytime — 24/7 active, sir.")
         try {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                 startForeground(
@@ -98,7 +100,7 @@ class JarvisCoreService : Service() {
         )
 
         return NotificationCompat.Builder(this, JarvisApplication.CHANNEL_CORE_SERVICE)
-            .setContentTitle("Jarvis 2.0 Active")
+            .setContentTitle("Veda Active 24/7")
             .setContentText(statusText)
             .setSmallIcon(android.R.drawable.ic_btn_speak_now)
             .setOngoing(true)
@@ -164,33 +166,57 @@ class JarvisCoreService : Service() {
 
     private fun handleSpokenText(heard: String) {
         if (heard.isBlank()) {
-            scheduleNextListen(800L)
+            scheduleNextListen(700L)
             return
         }
-        val lower = heard.lowercase(Locale.ROOT)
-        val wakeWordHit = lower.contains("jarvis") || lower.contains("hey friday")
+        val lower = heard.lowercase(Locale.ROOT).trim()
+
+        // Handle pending voice confirmation (call / WhatsApp / email / system setting)
+        val activePending = pendingAction
+        if (activePending != null) {
+            val isConfirm = listOf("yes", "haan", "ha", "han", "ok", "okay", "confirm", "kar do", "bhej do", "call karo", "send", "bilkul").any { lower.contains(it) }
+            val isCancel = listOf("no", "nahi", "na", "cancel", "stop", "ruko", "mat karo").any { lower.contains(it) }
+            if (isConfirm) {
+                pendingAction = null
+                val result = gemini.executeConfirmedAction(activePending)
+                speak(result)
+                scheduleNextListen(1600L)
+                return
+            }
+            if (isCancel) {
+                pendingAction = null
+                speak("Ji sir, cancel kar diya.")
+                scheduleNextListen(1400L)
+                return
+            }
+        }
+
+        val wakeWordHit = lower.contains("veda") || lower.contains("वेदा") || lower.contains("hey veda")
 
         if (isAwaitingCommand || wakeWordHit) {
             val command = lower
-                .replace("hey jarvis", "")
-                .replace("jarvis", "")
-                .replace("hey friday", "")
+                .replace("hey veda", "")
+                .replace("hello veda", "")
+                .replace("ok veda", "")
+                .replace("hi veda", "")
+                .replace("veda", "")
+                .replace("वेदा", "")
                 .trim()
 
             if (command.isEmpty()) {
                 isAwaitingCommand = true
-                speak("Ji sir, main sun rahi hoon.")
-                scheduleNextListen(1800L)
+                speak("Yes sir")
+                scheduleNextListen(1200L)
                 return
             }
 
             isAwaitingCommand = false
 
-            // Sub-200ms instant reply path for common commands/greetings
+            // Instant reply for simple greetings
             val instant = QuickReplyEngine.matchInstantReply(command, isPhoneCall = false)
             if (instant != null) {
                 speak(instant)
-                scheduleNextListen(1800L)
+                scheduleNextListen(1500L)
                 return
             }
 
@@ -199,18 +225,35 @@ class JarvisCoreService : Service() {
                     apiKey = prefs.geminiApiKey,
                     userMessage = command,
                     language = prefs.preferredLanguage,
-                    isPhoneCallMode = false
+                    isPhoneCallMode = false,
+                    preferredModel = prefs.selectedModel
                 )
+                if (reply.pendingAction != null) {
+                    pendingAction = reply.pendingAction
+                }
                 speak(reply.text)
-                scheduleNextListen(2200L)
+                scheduleNextListen(1800L)
             }
         } else {
-            scheduleNextListen(800L)
+            scheduleNextListen(600L)
         }
     }
 
     private fun speak(text: String) {
         femaleVoice?.speak(text)
+    }
+
+    override fun onTaskRemoved(rootIntent: Intent?) {
+        try {
+            val restartIntent = Intent(applicationContext, JarvisCoreService::class.java)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                applicationContext.startForegroundService(restartIntent)
+            } else {
+                applicationContext.startService(restartIntent)
+            }
+        } catch (_: Exception) {
+        }
+        super.onTaskRemoved(rootIntent)
     }
 
     override fun onDestroy() {

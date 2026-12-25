@@ -54,7 +54,12 @@ class JarvisPreferences(context: Context) {
         get() = prefs.getString(KEY_LANGUAGE, "Hinglish").orEmpty().ifBlank { "Hinglish" }
         set(value) = prefs.edit().putString(KEY_LANGUAGE, value).apply()
 
+    var selectedModel: String
+        get() = prefs.getString(KEY_SELECTED_MODEL, DEFAULT_MODEL).orEmpty().ifBlank { DEFAULT_MODEL }
+        set(value) = prefs.edit().putString(KEY_SELECTED_MODEL, value.trim().removePrefix("models/").ifBlank { DEFAULT_MODEL }).apply()
+
     companion object {
+        const val DEFAULT_MODEL = "gemini-3.5-flash-lite"
         private const val FILE_NAME = "jarvis_secure_prefs"
         private const val FALLBACK_FILE_NAME = "jarvis_prefs_fallback"
         private const val KEY_GEMINI_API = "gemini_api_key"
@@ -64,5 +69,6 @@ class JarvisPreferences(context: Context) {
         private const val KEY_WHATSAPP_REPLY = "whatsapp_smart_reply"
         private const val KEY_ANSWER_DELAY = "auto_answer_delay_sec"
         private const val KEY_LANGUAGE = "preferred_language"
+        private const val KEY_SELECTED_MODEL = "selected_gemini_model"
     }
 }
