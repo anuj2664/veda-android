@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Veda</string>
+    <string name="accessibility_service_description">Allows Jarvis 2.0 to read active screen controls, automate WhatsApp replies, and execute approved hands-free commands safely.</string>
+</resources>
