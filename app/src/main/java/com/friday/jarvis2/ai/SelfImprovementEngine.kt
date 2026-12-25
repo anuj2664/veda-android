@@ -39,9 +39,7 @@ class SelfImprovementEngine(context: Context) {
     fun buildPromptBlock(): String {
         val rules = getLearnedRules()
         if (rules.isEmpty()) return ""
-        return "Learned Rules from Past Corrections:
-" + rules.mapIndexed { i, r -> "${i + 1}. $r" }.joinToString("
-")
+        return "Learned Rules from Past Corrections:\n" + rules.mapIndexed { i, r -> "${i + 1}. $r" }.joinToString("\n")
     }
 
     fun getAccuracyPercent(): Int? {
