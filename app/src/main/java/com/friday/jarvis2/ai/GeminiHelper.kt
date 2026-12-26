@@ -195,6 +195,17 @@ class GeminiHelper(private val context: Context) {
             ""
         }
 
+        val activeSkillsBlock = try {
+            SkillIndexManager.buildPromptBlock(
+                context = context.applicationContext,
+                query = userMessage,
+                channel = if (isPhoneCallMode) "call" else "chat",
+                maxCount = if (isPhoneCallMode) 4 else 5
+            )
+        } catch (_: Exception) {
+            ""
+        }
+
         val baseInstruction = if (isPhoneCallMode) {
             """
             You are Veda, the personal AI assistant of the phone owner.
@@ -212,7 +223,9 @@ class GeminiHelper(private val context: Context) {
             5. Learn continuously from past mistakes listed below and never repeat them.
             """.trimIndent()
         }
-        val systemInstruction = if (learnedBlock.isNotBlank()) "$baseInstruction\n\n$learnedBlock" else baseInstruction
+        val systemInstruction = listOf(baseInstruction, activeSkillsBlock, learnedBlock)
+            .filter { it.isNotBlank() }
+            .joinToString("\n\n")
 
         try {
             val contents = JSONArray().apply {

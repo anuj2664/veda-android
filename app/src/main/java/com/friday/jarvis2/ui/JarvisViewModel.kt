@@ -5,9 +5,11 @@ import android.content.Intent
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.friday.jarvis2.ai.AcousticVoiceprint
 import com.friday.jarvis2.ai.GeminiHelper
 import com.friday.jarvis2.ai.PendingAction
 import com.friday.jarvis2.ai.SelfImprovementEngine
+import com.friday.jarvis2.ai.SpeakerVerifier
 import com.friday.jarvis2.data.CallLogDatabase
 import com.friday.jarvis2.data.CallLogEntity
 import com.friday.jarvis2.data.JarvisPreferences
@@ -35,7 +37,13 @@ data class DashboardUiState(
     val accuracyPercent: Int? = null,
     val learnedRulesCount: Int = 0,
     val orbState: OrbState = OrbState.IDLE,
-    val lastAssistantReply: String = "Yes sir, Veda is ready 24/7."
+    val lastAssistantReply: String = "Yes sir, Veda is ready 24/7.",
+    val ownerVoiceLockEnabled: Boolean = true,
+    val ownerVoiceThreshold: Int = 72,
+    val ownerVoiceEnrolled: Boolean = false,
+    val ownerEnrollProgress: Int = 0,
+    val ownerVoiceBusy: Boolean = false,
+    val ownerVoiceStatus: String = ""
 )
 
 class JarvisViewModel(application: Application) : AndroidViewModel(application) {
@@ -43,6 +51,8 @@ class JarvisViewModel(application: Application) : AndroidViewModel(application) 
     private val prefs = JarvisPreferences(application)
     private val gemini = GeminiHelper(application)
     private val selfImprove = SelfImprovementEngine(application)
+    private val speakerVerifier = SpeakerVerifier(application)
+    private val enrollBuffer = mutableListOf<AcousticVoiceprint>()
     private val callLogDao = CallLogDatabase.getInstance(application).callLogDao()
 
     private val _uiState = MutableStateFlow(
@@ -57,7 +67,10 @@ class JarvisViewModel(application: Application) : AndroidViewModel(application) 
             selectedModel = prefs.selectedModel,
             availableModels = GeminiHelper.SUPPORTED_MODELS,
             accuracyPercent = selfImprove.getAccuracyPercent(),
-            learnedRulesCount = selfImprove.getLearnedRules().size
+            learnedRulesCount = selfImprove.getLearnedRules().size,
+            ownerVoiceLockEnabled = prefs.ownerVoiceLockEnabled,
+            ownerVoiceThreshold = prefs.ownerVoiceThreshold,
+            ownerVoiceEnrolled = speakerVerifier.isEnrolled()
         )
     )
     val uiState: StateFlow<DashboardUiState> = _uiState
@@ -160,6 +173,79 @@ class JarvisViewModel(application: Application) : AndroidViewModel(application) 
     fun updateDelaySeconds(sec: Int) {
         prefs.autoAnswerDelaySeconds = sec
         _uiState.value = _uiState.value.copy(autoAnswerDelaySec = sec)
+    }
+
+    fun toggleOwnerVoiceLock(enabled: Boolean) {
+        prefs.ownerVoiceLockEnabled = enabled
+        _uiState.value = _uiState.value.copy(ownerVoiceLockEnabled = enabled)
+    }
+
+    fun updateOwnerVoiceThreshold(pct: Int) {
+        val safe = pct.coerceIn(55, 90)
+        prefs.ownerVoiceThreshold = safe
+        _uiState.value = _uiState.value.copy(ownerVoiceThreshold = safe)
+    }
+
+    fun enrollOwnerVoiceSample() {
+        if (_uiState.value.ownerVoiceBusy) return
+        _uiState.value = _uiState.value.copy(
+            ownerVoiceBusy = true,
+            ownerVoiceStatus = "Listening... Boliye: 'Veda, ye meri awaaz hai'"
+        )
+        viewModelScope.launch {
+            val res = speakerVerifier.recordEnrollmentSample(2500L)
+            res.onSuccess { sample ->
+                enrollBuffer.add(sample)
+                if (enrollBuffer.size >= 3) {
+                    speakerVerifier.finalizeEnrollment(enrollBuffer)
+                    enrollBuffer.clear()
+                    _uiState.value = _uiState.value.copy(
+                        ownerVoiceBusy = false,
+                        ownerVoiceEnrolled = true,
+                        ownerVoiceLockEnabled = true,
+                        ownerEnrollProgress = 0,
+                        ownerVoiceStatus = "Voiceprint saved! Ab Veda sirf aapki awaaz pehchan kar sunegi."
+                    )
+                } else {
+                    val count = enrollBuffer.size
+                    _uiState.value = _uiState.value.copy(
+                        ownerVoiceBusy = false,
+                        ownerEnrollProgress = count,
+                        ownerVoiceStatus = "Sample $count/3 saved. ${3 - count} aur sample record karein."
+                    )
+                }
+            }.onFailure { err ->
+                _uiState.value = _uiState.value.copy(
+                    ownerVoiceBusy = false,
+                    ownerVoiceStatus = err.message ?: "Voice sample capture failed."
+                )
+            }
+        }
+    }
+
+    fun testOwnerVoice() {
+        if (_uiState.value.ownerVoiceBusy) return
+        _uiState.value = _uiState.value.copy(
+            ownerVoiceBusy = true,
+            ownerVoiceStatus = "Testing voice... 2 second boliye."
+        )
+        viewModelScope.launch {
+            val result = speakerVerifier.testCurrentVoice(2000L)
+            _uiState.value = _uiState.value.copy(
+                ownerVoiceBusy = false,
+                ownerVoiceStatus = result.message
+            )
+        }
+    }
+
+    fun resetOwnerVoiceprint() {
+        speakerVerifier.clearVoiceprint()
+        enrollBuffer.clear()
+        _uiState.value = _uiState.value.copy(
+            ownerVoiceEnrolled = false,
+            ownerEnrollProgress = 0,
+            ownerVoiceStatus = "Voiceprint cleared. Naya sample record karein."
+        )
     }
 
     fun sendCommand(text: String) {

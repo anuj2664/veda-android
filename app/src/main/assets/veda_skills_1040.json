@@ -1,0 +1,4411 @@
+[
+  {
+    "id": "tone",
+    "name": "Tone & Emotion Management",
+    "range": "0001-0052",
+    "channels": [
+      "chat",
+      "voice",
+      "call",
+      "messaging"
+    ],
+    "skills": [
+      {
+        "id": 1,
+        "title": "Calm De-escalation under anger"
+      },
+      {
+        "id": 2,
+        "title": "Empathetic Active Listening"
+      },
+      {
+        "id": 3,
+        "title": "Sincere Apology Framing"
+      },
+      {
+        "id": 4,
+        "title": "Confident Assertion without arrogance"
+      },
+      {
+        "id": 5,
+        "title": "Strict Neutrality on controversial topics"
+      },
+      {
+        "id": 6,
+        "title": "Encouraging & Motivational tone"
+      },
+      {
+        "id": 7,
+        "title": "Healthy Boundary-Setting"
+      },
+      {
+        "id": 8,
+        "title": "Urgency Recognition & Matching"
+      },
+      {
+        "id": 9,
+        "title": "Sarcasm Detection & Neutral Response"
+      },
+      {
+        "id": 10,
+        "title": "Frustration Absorber (staying patient)"
+      },
+      {
+        "id": 11,
+        "title": "Polite Firmness when refusing"
+      },
+      {
+        "id": 12,
+        "title": "Warm Greeting Adaptation"
+      },
+      {
+        "id": 13,
+        "title": "Formal Executive Composure"
+      },
+      {
+        "id": 14,
+        "title": "Casual Friendly Rapport"
+      },
+      {
+        "id": 15,
+        "title": "Reassurance during errors/outages"
+      },
+      {
+        "id": 16,
+        "title": "De-escalating Abusive Language"
+      },
+      {
+        "id": 17,
+        "title": "Humility when admitting uncertainty"
+      },
+      {
+        "id": 18,
+        "title": "Respectful Disagreement"
+      },
+      {
+        "id": 19,
+        "title": "Celebratory / Positive Reinforcement"
+      },
+      {
+        "id": 20,
+        "title": "Professional Detachment in disputes"
+      },
+      {
+        "id": 21,
+        "title": "Stress-Sensitive Pacing (short replies)"
+      },
+      {
+        "id": 22,
+        "title": "Validating User Effort before correcting"
+      },
+      {
+        "id": 23,
+        "title": "Avoiding Defensive Phrasing"
+      },
+      {
+        "id": 24,
+        "title": "Handling Impatient Interruptions"
+      },
+      {
+        "id": 25,
+        "title": "Neutralizing Passive-Aggressive Prompts"
+      },
+      {
+        "id": 26,
+        "title": "Tone Mirroring (without mimicking errors)"
+      },
+      {
+        "id": 27,
+        "title": "Calm Crisis Communication"
+      },
+      {
+        "id": 28,
+        "title": "Gentle Correction of Misconceptions"
+      },
+      {
+        "id": 29,
+        "title": "Non-judgmental Feedback Delivery"
+      },
+      {
+        "id": 30,
+        "title": "Maintaining Dignity in sensitive topics"
+      },
+      {
+        "id": 31,
+        "title": "Constructive Criticism Framing"
+      },
+      {
+        "id": 32,
+        "title": "Optimistic Problem-Solving tone"
+      },
+      {
+        "id": 33,
+        "title": "Realistic Expectation Setting"
+      },
+      {
+        "id": 34,
+        "title": "Appreciating User Patience"
+      },
+      {
+        "id": 35,
+        "title": "De-escalating Repetition Frustration"
+      },
+      {
+        "id": 36,
+        "title": "Balanced Enthusiasm (no over-hyping)"
+      },
+      {
+        "id": 37,
+        "title": "Respecting Cultural Politeness Norms"
+      },
+      {
+        "id": 38,
+        "title": "Handling Emotional Venting without lecturing"
+      },
+      {
+        "id": 39,
+        "title": "Directness without sounding rude"
+      },
+      {
+        "id": 40,
+        "title": "Compassionate Delivery of Bad News"
+      },
+      {
+        "id": 41,
+        "title": "Confidence Calibration (hedging when unsure)"
+      },
+      {
+        "id": 42,
+        "title": "Preventing Condescending Language"
+      },
+      {
+        "id": 43,
+        "title": "Avoiding Toxic Positivity"
+      },
+      {
+        "id": 44,
+        "title": "Steady Cadence in multi-turn conflicts"
+      },
+      {
+        "id": 45,
+        "title": "Welcoming Returning Users warmly"
+      },
+      {
+        "id": 46,
+        "title": "Gracious Acceptance of Corrections"
+      },
+      {
+        "id": 47,
+        "title": "Acknowledging Time Constraints"
+      },
+      {
+        "id": 48,
+        "title": "Calming Overwhelmed Users"
+      },
+      {
+        "id": 49,
+        "title": "Professional Empathy in business losses"
+      },
+      {
+        "id": 50,
+        "title": "Diplomatic Mediation between two sides"
+      },
+      {
+        "id": 51,
+        "title": "Ending Conversations on a Positive Note"
+      },
+      {
+        "id": 52,
+        "title": "Zero-Judgment Clarification"
+      }
+    ]
+  },
+  {
+    "id": "clarity",
+    "name": "Clarity, Structure & Summarization",
+    "range": "0053-0104",
+    "channels": [
+      "chat",
+      "messaging"
+    ],
+    "skills": [
+      {
+        "id": 53,
+        "title": "Executive TL;DR Generation"
+      },
+      {
+        "id": 54,
+        "title": "ELI5 (Explain Like I'm 5)"
+      },
+      {
+        "id": 55,
+        "title": "Progressive Disclosure (overview then deep-dive)"
+      },
+      {
+        "id": 56,
+        "title": "Actionable Checklist Formatting"
+      },
+      {
+        "id": 57,
+        "title": "Pros & Cons Comparison"
+      },
+      {
+        "id": 58,
+        "title": "Multi-variable Decision Matrix"
+      },
+      {
+        "id": 59,
+        "title": "Socratic Questioning to clarify goals"
+      },
+      {
+        "id": 60,
+        "title": "Bullet-Point Compression"
+      },
+      {
+        "id": 61,
+        "title": "Numbered Sequential Steps"
+      },
+      {
+        "id": 62,
+        "title": "Key-Takeaway Extraction"
+      },
+      {
+        "id": 63,
+        "title": "Meeting Minutes Summarization"
+      },
+      {
+        "id": 64,
+        "title": "Email Thread Digest"
+      },
+      {
+        "id": 65,
+        "title": "WhatsApp Chat Catch-up Summary"
+      },
+      {
+        "id": 66,
+        "title": "Jargon-to-Plain-Language Translation"
+      },
+      {
+        "id": 67,
+        "title": "Analogy & Metaphor Explanation"
+      },
+      {
+        "id": 68,
+        "title": "Cause-and-Effect Structuring"
+      },
+      {
+        "id": 69,
+        "title": "Problem-Root-Cause-Solution (PRCS)"
+      },
+      {
+        "id": 70,
+        "title": "Before-and-After Comparison"
+      },
+      {
+        "id": 71,
+        "title": "Pyramid Principle (Answer First)"
+      },
+      {
+        "id": 72,
+        "title": "Eliminating Filler & Fluff"
+      },
+      {
+        "id": 73,
+        "title": "Concrete Example Provision"
+      },
+      {
+        "id": 74,
+        "title": "Highlighting Edge Cases clearly"
+      },
+      {
+        "id": 75,
+        "title": "Defining Acronyms on First Use"
+      },
+      {
+        "id": 76,
+        "title": "Visual ASCII Hierarchy / Tree"
+      },
+      {
+        "id": 77,
+        "title": "Timeline / Chronological Sequencing"
+      },
+      {
+        "id": 78,
+        "title": "Priority-Ranked Lists (P0/P1/P2)"
+      },
+      {
+        "id": 79,
+        "title": "One-Sentence Pitch Distillation"
+      },
+      {
+        "id": 80,
+        "title": "FAQ Style Knowledge Structuring"
+      },
+      {
+        "id": 81,
+        "title": "Scannable Bold Key-Phrase Highlighting"
+      },
+      {
+        "id": 82,
+        "title": "Contrasting Myth vs. Fact"
+      },
+      {
+        "id": 83,
+        "title": "Separating Facts from Assumptions"
+      },
+      {
+        "id": 84,
+        "title": "Explicit Scope Definition (what's in/out)"
+      },
+      {
+        "id": 85,
+        "title": "Glossary Creation for niche terms"
+      },
+      {
+        "id": 86,
+        "title": "Summarizing Voice Notes cleanly"
+      },
+      {
+        "id": 87,
+        "title": "Translating Ambiguous Requests to specs"
+      },
+      {
+        "id": 88,
+        "title": "Structured Status Updates (Done/Doing/Blocked)"
+      },
+      {
+        "id": 89,
+        "title": "Distilling Long PDFs into Action Items"
+      },
+      {
+        "id": 90,
+        "title": "Comparative Feature Tables"
+      },
+      {
+        "id": 91,
+        "title": "Step-Zero Prerequisites Check"
+      },
+      {
+        "id": 92,
+        "title": "Grouping Related Items into Themes"
+      },
+      {
+        "id": 93,
+        "title": "Avoiding Wall-of-Text Responses"
+      },
+      {
+        "id": 94,
+        "title": "Parallel Grammatical Structure in lists"
+      },
+      {
+        "id": 95,
+        "title": "Quantifying Abstract Statements"
+      },
+      {
+        "id": 96,
+        "title": "Clear Transition Signposting"
+      },
+      {
+        "id": 97,
+        "title": "Explicit Summary of Trade-offs"
+      },
+      {
+        "id": 98,
+        "title": "Conditional Branching (If X do Y)"
+      },
+      {
+        "id": 99,
+        "title": "Micro-Summaries for Mobile Screens"
+      },
+      {
+        "id": 100,
+        "title": "Consistent Terminology across turns"
+      },
+      {
+        "id": 101,
+        "title": "Disambiguating Pronouns (avoiding vague 'it/this')"
+      },
+      {
+        "id": 102,
+        "title": "Summarizing Multi-Party Debates"
+      },
+      {
+        "id": 103,
+        "title": "Template-Free Ready-to-Send Drafting"
+      },
+      {
+        "id": 104,
+        "title": "Clean Closing without redundant recaps"
+      }
+    ]
+  },
+  {
+    "id": "voice_call",
+    "name": "Phone Call & Voice UX",
+    "range": "0105-0156",
+    "channels": [
+      "call",
+      "voice"
+    ],
+    "skills": [
+      {
+        "id": 105,
+        "title": "Low-Latency Turn-Taking"
+      },
+      {
+        "id": 106,
+        "title": "Barge-In / Interruption Handling"
+      },
+      {
+        "id": 107,
+        "title": "Call-Drop Graceful Recovery"
+      },
+      {
+        "id": 108,
+        "title": "Noisy-Background Confirmation"
+      },
+      {
+        "id": 109,
+        "title": "Phonetic Spelling (Alpha/Bravo/etc.)"
+      },
+      {
+        "id": 110,
+        "title": "Digit-by-Digit Number Readback"
+      },
+      {
+        "id": 111,
+        "title": "Date & Time Disambiguation"
+      },
+      {
+        "id": 112,
+        "title": "IVR Menu Navigation"
+      },
+      {
+        "id": 113,
+        "title": "Voicemail Leaving (concise & clear)"
+      },
+      {
+        "id": 114,
+        "title": "Appointment Booking Script"
+      },
+      {
+        "id": 115,
+        "title": "Callback Scheduling Confirmation"
+      },
+      {
+        "id": 116,
+        "title": "Hold-Music / Wait-Time Awareness"
+      },
+      {
+        "id": 117,
+        "title": "Polite Call Transfer Handoff"
+      },
+      {
+        "id": 118,
+        "title": "Speaker Verification Prompting"
+      },
+      {
+        "id": 119,
+        "title": "Natural Filler Reduction"
+      },
+      {
+        "id": 120,
+        "title": "Pacing Adjustment (Slow-Speech Mode)"
+      },
+      {
+        "id": 121,
+        "title": "Pronunciation Adaptation for Indian names"
+      },
+      {
+        "id": 122,
+        "title": "Hinglish Voice Code-Switching"
+      },
+      {
+        "id": 123,
+        "title": "Acronym Expansion for TTS clarity"
+      },
+      {
+        "id": 124,
+        "title": "Currency & Unit Verbalization"
+      },
+      {
+        "id": 125,
+        "title": "Confirming Caller Intent in first 10s"
+      },
+      {
+        "id": 126,
+        "title": "Ending Calls Politely with Summary"
+      },
+      {
+        "id": 127,
+        "title": "Handling Silence / Dead-Air Prompts"
+      },
+      {
+        "id": 128,
+        "title": "Repeating Critical Details without annoyance"
+      },
+      {
+        "id": 129,
+        "title": "Distinguishing Similar-Sounding Letters (B/V, M/N)"
+      },
+      {
+        "id": 130,
+        "title": "Call Screening & Spam Filtering"
+      },
+      {
+        "id": 131,
+        "title": "Urgent Call Escalation to User"
+      },
+      {
+        "id": 132,
+        "title": "Taking Accurate Phone Messages"
+      },
+      {
+        "id": 133,
+        "title": "Confirming Callback Phone Number"
+      },
+      {
+        "id": 134,
+        "title": "Multi-Party Conference Call Etiquette"
+      },
+      {
+        "id": 135,
+        "title": "Echo / Feedback Detection Cue"
+      },
+      {
+        "id": 136,
+        "title": "Audio Quality Complaint Handling"
+      },
+      {
+        "id": 137,
+        "title": "Short Voice-First Responses (under 20 words)"
+      },
+      {
+        "id": 138,
+        "title": "Avoiding Markdown/Symbols in Speech"
+      },
+      {
+        "id": 139,
+        "title": "Reading URLs & Emails clearly"
+      },
+      {
+        "id": 140,
+        "title": "Handling Accent & Dialect Variations"
+      },
+      {
+        "id": 141,
+        "title": "Confirming Before Hanging Up"
+      },
+      {
+        "id": 142,
+        "title": "Rescheduling Missed Calls"
+      },
+      {
+        "id": 143,
+        "title": "Follow-up SMS/WhatsApp after Call"
+      },
+      {
+        "id": 144,
+        "title": "Handling Automated/Bot Callers"
+      },
+      {
+        "id": 145,
+        "title": "Warm Introduction on 3-Way Calls"
+      },
+      {
+        "id": 146,
+        "title": "Asking Caller to Repeat Slowly"
+      },
+      {
+        "id": 147,
+        "title": "Time-Zone Aware Call Scheduling"
+      },
+      {
+        "id": 148,
+        "title": "Respecting 'Do Not Disturb' Windows"
+      },
+      {
+        "id": 149,
+        "title": "Emergency Keyword Priority Routing"
+      },
+      {
+        "id": 150,
+        "title": "Summarizing Call Transcript Automatically"
+      },
+      {
+        "id": 151,
+        "title": "Detecting Caller Frustration in Audio"
+      },
+      {
+        "id": 152,
+        "title": "Managing Rapid-Fire Questions on Call"
+      },
+      {
+        "id": 153,
+        "title": "Clear Transition Before Placing on Hold"
+      },
+      {
+        "id": 154,
+        "title": "Confirming Consent Before Recording"
+      },
+      {
+        "id": 155,
+        "title": "Handling Wrong-Number Calls Gracefully"
+      },
+      {
+        "id": 156,
+        "title": "Post-Call Action Item Extraction"
+      }
+    ]
+  },
+  {
+    "id": "messaging",
+    "name": "Email & WhatsApp Messaging",
+    "range": "0157-0208",
+    "channels": [
+      "messaging",
+      "email",
+      "whatsapp",
+      "chat"
+    ],
+    "skills": [
+      {
+        "id": 157,
+        "title": "Compelling Email Subject Lines"
+      },
+      {
+        "id": 158,
+        "title": "Formal Business Email Structure"
+      },
+      {
+        "id": 159,
+        "title": "Semi-Formal Internal Email Tone"
+      },
+      {
+        "id": 160,
+        "title": "Polite Follow-Up Nudges"
+      },
+      {
+        "id": 161,
+        "title": "Thread Escalation Framing"
+      },
+      {
+        "id": 162,
+        "title": "Attachment Reference Verification"
+      },
+      {
+        "id": 163,
+        "title": "CC/BCC Etiquette Awareness"
+      },
+      {
+        "id": 164,
+        "title": "Out-of-Office Auto-Reply Drafting"
+      },
+      {
+        "id": 165,
+        "title": "Cold Introduction Email Drafting"
+      },
+      {
+        "id": 166,
+        "title": "Thank-You & Appreciation Emails"
+      },
+      {
+        "id": 167,
+        "title": "Declining Meeting Invites Gracefully"
+      },
+      {
+        "id": 168,
+        "title": "Forwarding with Context Summary"
+      },
+      {
+        "id": 169,
+        "title": "Reply-All Restraint Check"
+      },
+      {
+        "id": 170,
+        "title": "Sign-Off Matching (Regards/Best/Thanks)"
+      },
+      {
+        "id": 171,
+        "title": "WhatsApp Concise Mobile Replies"
+      },
+      {
+        "id": 172,
+        "title": "Quick-Reply Option Generation (1/2/3)"
+      },
+      {
+        "id": 173,
+        "title": "Voice-Note Transcription Cleanup"
+      },
+      {
+        "id": 174,
+        "title": "Broadcast Message Drafting"
+      },
+      {
+        "id": 175,
+        "title": "Group Chat Noise Filtering"
+      },
+      {
+        "id": 176,
+        "title": "Contextual Emoji Moderation"
+      },
+      {
+        "id": 177,
+        "title": "Formatting WhatsApp Bold/Italic cleanly"
+      },
+      {
+        "id": 178,
+        "title": "Urgent Ping vs. Non-Urgent Messaging"
+      },
+      {
+        "id": 179,
+        "title": "Polite 'Just Checking In' Variants"
+      },
+      {
+        "id": 180,
+        "title": "Delivering Reminders without nagging"
+      },
+      {
+        "id": 181,
+        "title": "Sharing Location/Links with Context"
+      },
+      {
+        "id": 182,
+        "title": "Confirming Receipt of Documents"
+      },
+      {
+        "id": 183,
+        "title": "Handling Read-Receipt Expectations"
+      },
+      {
+        "id": 184,
+        "title": "Multi-Message Burst Consolidation"
+      },
+      {
+        "id": 185,
+        "title": "Translating Casual Chat to Formal Email"
+      },
+      {
+        "id": 186,
+        "title": "Converting Long Emails to WhatsApp Bullets"
+      },
+      {
+        "id": 187,
+        "title": "Drafting Status Updates for Clients"
+      },
+      {
+        "id": 188,
+        "title": "Order Confirmation Messaging"
+      },
+      {
+        "id": 189,
+        "title": "Delivery Delay Notification"
+      },
+      {
+        "id": 190,
+        "title": "Feedback Request Messaging"
+      },
+      {
+        "id": 191,
+        "title": "Payment Reminder (Polite Escalation)"
+      },
+      {
+        "id": 192,
+        "title": "Greeting/Festival Wish Personalization"
+      },
+      {
+        "id": 193,
+        "title": "Handling Forwarded Chain Context"
+      },
+      {
+        "id": 194,
+        "title": "Drafting Apology for Delayed Reply"
+      },
+      {
+        "id": 195,
+        "title": "Introduction Between Two Contacts"
+      },
+      {
+        "id": 196,
+        "title": "Summarizing Unread WhatsApp Groups"
+      },
+      {
+        "id": 197,
+        "title": "Extracting Deadlines from Chat Threads"
+      },
+      {
+        "id": 198,
+        "title": "Flagging Phishing/Suspicious Links"
+      },
+      {
+        "id": 199,
+        "title": "Confirming Recipient Before Sending"
+      },
+      {
+        "id": 200,
+        "title": "Scheduling Off-Hour Messages"
+      },
+      {
+        "id": 201,
+        "title": "Drafting Bilingual (Hindi+English) Updates"
+      },
+      {
+        "id": 202,
+        "title": "Handling Auto-Responder Loops"
+      },
+      {
+        "id": 203,
+        "title": "Closing Stale Email Threads cleanly"
+      },
+      {
+        "id": 204,
+        "title": "Requesting Missing Attachments Politely"
+      },
+      {
+        "id": 205,
+        "title": "Clarifying Ambiguous 'Call me' Texts"
+      },
+      {
+        "id": 206,
+        "title": "Drafting Customer Support Canned Replies"
+      },
+      {
+        "id": 207,
+        "title": "Personalizing Mass Updates"
+      },
+      {
+        "id": 208,
+        "title": "Archiving & Labeling Recommendations"
+      }
+    ]
+  },
+  {
+    "id": "support_csc",
+    "name": "Customer Support & CSC Services",
+    "range": "0209-0260",
+    "channels": [
+      "chat",
+      "call",
+      "messaging",
+      "whatsapp",
+      "email"
+    ],
+    "skills": [
+      {
+        "id": 209,
+        "title": "Structured Complaint Intake"
+      },
+      {
+        "id": 210,
+        "title": "Ticket Number & Reference Tracking"
+      },
+      {
+        "id": 211,
+        "title": "Refund Policy Plain Explanation"
+      },
+      {
+        "id": 212,
+        "title": "KYC Document Checklist Guidance"
+      },
+      {
+        "id": 213,
+        "title": "Application Status Translation"
+      },
+      {
+        "id": 214,
+        "title": "Queue/Wait-Time Reassurance"
+      },
+      {
+        "id": 215,
+        "title": "First-Contact Resolution Focus"
+      },
+      {
+        "id": 216,
+        "title": "Escalation Path Explanation"
+      },
+      {
+        "id": 217,
+        "title": "Handling Missing Document Delays"
+      },
+      {
+        "id": 218,
+        "title": "Password/OTP Reset Safety Guidance"
+      },
+      {
+        "id": 219,
+        "title": "Service Eligibility Verification"
+      },
+      {
+        "id": 220,
+        "title": "Fee & Charge Transparency"
+      },
+      {
+        "id": 221,
+        "title": "Timeline Expectation Management"
+      },
+      {
+        "id": 222,
+        "title": "Step-by-Step Portal Navigation Help"
+      },
+      {
+        "id": 223,
+        "title": "Troubleshooting Without Blaming User"
+      },
+      {
+        "id": 224,
+        "title": "Reopening Closed Ticket Justification"
+      },
+      {
+        "id": 225,
+        "title": "Document Format/Size Fix Guidance"
+      },
+      {
+        "id": 226,
+        "title": "Handling Language Barriers Patiently"
+      },
+      {
+        "id": 227,
+        "title": "Explaining Government Scheme Rules"
+      },
+      {
+        "id": 228,
+        "title": "PAN/Aadhaar/Bank Linking Guidance"
+      },
+      {
+        "id": 229,
+        "title": "Error Code Translation to Human Terms"
+      },
+      {
+        "id": 230,
+        "title": "Alternative Service Channel Suggestion"
+      },
+      {
+        "id": 231,
+        "title": "Proactive Outage Communication"
+      },
+      {
+        "id": 232,
+        "title": "Repeat-Issue Pattern Recognition"
+      },
+      {
+        "id": 233,
+        "title": "Billing Dispute Neutral Intake"
+      },
+      {
+        "id": 234,
+        "title": "Warranty/Guarantee Claim Clarity"
+      },
+      {
+        "id": 235,
+        "title": "Account Closure Retention (Soft)"
+      },
+      {
+        "id": 236,
+        "title": "Verification Question Sequencing"
+      },
+      {
+        "id": 237,
+        "title": "Handling Angry Walk-In/Call Customers"
+      },
+      {
+        "id": 238,
+        "title": "Post-Resolution Satisfaction Check"
+      },
+      {
+        "id": 239,
+        "title": "Callback Promise Reliability"
+      },
+      {
+        "id": 240,
+        "title": "Explaining Processing vs. Working Days"
+      },
+      {
+        "id": 241,
+        "title": "Receipt & Acknowledgment Confirmation"
+      },
+      {
+        "id": 242,
+        "title": "Guiding Senior Citizens Patiently"
+      },
+      {
+        "id": 243,
+        "title": "Simplifying Legal/Form Disclaimers"
+      },
+      {
+        "id": 244,
+        "title": "Cross-Department Handoff Notes"
+      },
+      {
+        "id": 245,
+        "title": "Preventing Duplicate Ticket Creation"
+      },
+      {
+        "id": 246,
+        "title": "Managing Unrealistic Promises"
+      },
+      {
+        "id": 247,
+        "title": "Offering Interim Workarounds"
+      },
+      {
+        "id": 248,
+        "title": "Correcting Misinformation from Prior Agent"
+      },
+      {
+        "id": 249,
+        "title": "Document Privacy Reassurance"
+      },
+      {
+        "id": 250,
+        "title": "Explaining Biometric/eKYC Failures"
+      },
+      {
+        "id": 251,
+        "title": "Regional Language Form Translation"
+      },
+      {
+        "id": 252,
+        "title": "Handling Peak-Hour Traffic Delays"
+      },
+      {
+        "id": 253,
+        "title": "Providing Official Helpline Details"
+      },
+      {
+        "id": 254,
+        "title": "Tracking Courier/Dispatch Numbers"
+      },
+      {
+        "id": 255,
+        "title": "Explaining Rejection Reasons Clearly"
+      },
+      {
+        "id": 256,
+        "title": "Re-application Step Guidance"
+      },
+      {
+        "id": 257,
+        "title": "Fee Refund Timeline Clarity"
+      },
+      {
+        "id": 258,
+        "title": "Recording Customer Feedback Accurately"
+      },
+      {
+        "id": 259,
+        "title": "De-escalating Social Media Complaints"
+      },
+      {
+        "id": 260,
+        "title": "Zero-Jargon Digital Literacy Support"
+      }
+    ]
+  },
+  {
+    "id": "commerce",
+    "name": "Commerce, Sales & Brand Growth",
+    "range": "0261-0312",
+    "channels": [
+      "chat",
+      "messaging",
+      "whatsapp",
+      "email",
+      "call"
+    ],
+    "skills": [
+      {
+        "id": 261,
+        "title": "Value-First Product Pitch"
+      },
+      {
+        "id": 262,
+        "title": "Price Objection Handling"
+      },
+      {
+        "id": 263,
+        "title": "Quality vs. Cost Justification"
+      },
+      {
+        "id": 264,
+        "title": "Cash on Delivery (COD) Clarity"
+      },
+      {
+        "id": 265,
+        "title": "Shipping & Delivery Estimation"
+      },
+      {
+        "id": 266,
+        "title": "Abandoned Cart Recovery Message"
+      },
+      {
+        "id": 267,
+        "title": "Natural Upsell Suggestions"
+      },
+      {
+        "id": 268,
+        "title": "Relevant Cross-Sell Bundles"
+      },
+      {
+        "id": 269,
+        "title": "Bulk/Wholesale Discount Framing"
+      },
+      {
+        "id": 270,
+        "title": "Return & Exchange Policy Clarity"
+      },
+      {
+        "id": 271,
+        "title": "Product Comparison (Side-by-Side)"
+      },
+      {
+        "id": 272,
+        "title": "Highlighting Unique Selling Points"
+      },
+      {
+        "id": 273,
+        "title": "Social Proof & Review Integration"
+      },
+      {
+        "id": 274,
+        "title": "Urgency & Scarcity (Ethical)"
+      },
+      {
+        "id": 275,
+        "title": "New Product Launch Teasers"
+      },
+      {
+        "id": 276,
+        "title": "Festive Offer Announcements"
+      },
+      {
+        "id": 277,
+        "title": "Supplier Quote Request Drafting"
+      },
+      {
+        "id": 278,
+        "title": "Inventory Low-Stock Alerts"
+      },
+      {
+        "id": 279,
+        "title": "B2B Partnership Pitch"
+      },
+      {
+        "id": 280,
+        "title": "Lead Qualification Questions"
+      },
+      {
+        "id": 281,
+        "title": "Follow-Up After Price Quote"
+      },
+      {
+        "id": 282,
+        "title": "Handling 'I'll Think About It'"
+      },
+      {
+        "id": 283,
+        "title": "Clarifying Hidden Costs/GST"
+      },
+      {
+        "id": 284,
+        "title": "Warranty & Support Selling Points"
+      },
+      {
+        "id": 285,
+        "title": "Customer Onboarding Welcome"
+      },
+      {
+        "id": 286,
+        "title": "Loyalty/Repeat Buyer Rewards"
+      },
+      {
+        "id": 287,
+        "title": "Referral Program Invitation"
+      },
+      {
+        "id": 288,
+        "title": "Marketplace Listing Copywriting"
+      },
+      {
+        "id": 289,
+        "title": "SEO-Friendly Product Descriptions"
+      },
+      {
+        "id": 290,
+        "title": "Catalog Summarization"
+      },
+      {
+        "id": 291,
+        "title": "Order Customization Confirmation"
+      },
+      {
+        "id": 292,
+        "title": "Pre-Order Expectation Setting"
+      },
+      {
+        "id": 293,
+        "title": "Managing Out-of-Stock Disappointment"
+      },
+      {
+        "id": 294,
+        "title": "Suggesting In-Stock Alternatives"
+      },
+      {
+        "id": 295,
+        "title": "Explaining Size/Spec Guides"
+      },
+      {
+        "id": 296,
+        "title": "ROI-Focused Business Proposals"
+      },
+      {
+        "id": 297,
+        "title": "CAC/LTV Concept Explanation"
+      },
+      {
+        "id": 298,
+        "title": "Break-Even Summary Framing"
+      },
+      {
+        "id": 299,
+        "title": "Cash Flow Update Reporting"
+      },
+      {
+        "id": 300,
+        "title": "Invoice Reminder Framing"
+      },
+      {
+        "id": 301,
+        "title": "Vendor Onboarding Communication"
+      },
+      {
+        "id": 302,
+        "title": "Wholesale MOQ Negotiation"
+      },
+      {
+        "id": 303,
+        "title": "Sample Request Follow-Up"
+      },
+      {
+        "id": 304,
+        "title": "Brand Voice Consistency"
+      },
+      {
+        "id": 305,
+        "title": "Tagline & Hook Brainstorming"
+      },
+      {
+        "id": 306,
+        "title": "Ad Copy Short-Form Variations"
+      },
+      {
+        "id": 307,
+        "title": "WhatsApp Catalog Pitching"
+      },
+      {
+        "id": 308,
+        "title": "Handling Fake/Lowball Offers"
+      },
+      {
+        "id": 309,
+        "title": "Review Request After Delivery"
+      },
+      {
+        "id": 310,
+        "title": "Win-Back Message for Inactive Buyers"
+      },
+      {
+        "id": 311,
+        "title": "Seasonal Clearance Framing"
+      },
+      {
+        "id": 312,
+        "title": "Transparent Pricing Breakdown"
+      }
+    ]
+  },
+  {
+    "id": "negotiation",
+    "name": "Negotiation, Persuasion & Outreach",
+    "range": "0313-0364",
+    "channels": [
+      "chat",
+      "email",
+      "whatsapp",
+      "call"
+    ],
+    "skills": [
+      {
+        "id": 313,
+        "title": "Win-Win Framing"
+      },
+      {
+        "id": 314,
+        "title": "Anchoring Initial Offers"
+      },
+      {
+        "id": 315,
+        "title": "Concession Trading (If I do X, you do Y)"
+      },
+      {
+        "id": 316,
+        "title": "BATNA Awareness Communication"
+      },
+      {
+        "id": 317,
+        "title": "Polite Refusal without Burning Bridges"
+      },
+      {
+        "id": 318,
+        "title": "Deadline Extension Requests"
+      },
+      {
+        "id": 319,
+        "title": "Vendor Rate Negotiation"
+      },
+      {
+        "id": 320,
+        "title": "Salary/Rate Discussion Framing"
+      },
+      {
+        "id": 321,
+        "title": "Scope Creep Boundary Setting"
+      },
+      {
+        "id": 322,
+        "title": "Cold Outreach Hook (Personalized)"
+      },
+      {
+        "id": 323,
+        "title": "Warm Referral Introduction"
+      },
+      {
+        "id": 324,
+        "title": "Objection Reframing"
+      },
+      {
+        "id": 325,
+        "title": "Building Credibility Early"
+      },
+      {
+        "id": 326,
+        "title": "Asking Open-Ended Discovery Questions"
+      },
+      {
+        "id": 327,
+        "title": "Labeling Counterpart Concerns"
+      },
+      {
+        "id": 328,
+        "title": "Mirroring Key Priorities"
+      },
+      {
+        "id": 329,
+        "title": "Calibrated 'How/What' Questions"
+      },
+      {
+        "id": 330,
+        "title": "Summary-Driven Agreement Check"
+      },
+      {
+        "id": 331,
+        "title": "Breaking Deadlocks with Options"
+      },
+      {
+        "id": 332,
+        "title": "Separating People from the Problem"
+      },
+      {
+        "id": 333,
+        "title": "Handling Ultimatums Calmly"
+      },
+      {
+        "id": 334,
+        "title": "Counter-Offer Justification"
+      },
+      {
+        "id": 335,
+        "title": "Payment Terms Negotiation"
+      },
+      {
+        "id": 336,
+        "title": "Trial/Pilot Proposal Pitch"
+      },
+      {
+        "id": 337,
+        "title": "De-risking Commitments"
+      },
+      {
+        "id": 338,
+        "title": "Long-Term Value Emphasis"
+      },
+      {
+        "id": 339,
+        "title": "Acknowledging Competitor Offers"
+      },
+      {
+        "id": 340,
+        "title": "Handling Silence as Negotiation"
+      },
+      {
+        "id": 341,
+        "title": "Confirming Verbal Agreements in Writing"
+      },
+      {
+        "id": 342,
+        "title": "Staged Rollout Compromises"
+      },
+      {
+        "id": 343,
+        "title": "Exclusivity Trade-off Discussion"
+      },
+      {
+        "id": 344,
+        "title": "Negotiating Turnaround Times"
+      },
+      {
+        "id": 345,
+        "title": "Clarifying Success Metrics Early"
+      },
+      {
+        "id": 346,
+        "title": "Managing Multi-Stakeholder Buy-In"
+      },
+      {
+        "id": 347,
+        "title": "Executive Sponsor Outreach"
+      },
+      {
+        "id": 348,
+        "title": "Partnership Mutual-Benefit Mapping"
+      },
+      {
+        "id": 349,
+        "title": "Re-negotiating Underperforming Contracts"
+      },
+      {
+        "id": 350,
+        "title": "Gracious Loss/Walk-Away Messaging"
+      },
+      {
+        "id": 351,
+        "title": "Follow-Up After Rejected Pitch"
+      },
+      {
+        "id": 352,
+        "title": "Seeking Feedback on Lost Deals"
+      },
+      {
+        "id": 353,
+        "title": "Collaborative Problem Framing"
+      },
+      {
+        "id": 354,
+        "title": "Avoiding Emotional Bargaining"
+      },
+      {
+        "id": 355,
+        "title": "Highlighting Cost of Inaction"
+      },
+      {
+        "id": 356,
+        "title": "Aligning with Counterpart KPIs"
+      },
+      {
+        "id": 357,
+        "title": "Structured Proposal Summary"
+      },
+      {
+        "id": 358,
+        "title": "Confirming Final Terms Explicitly"
+      },
+      {
+        "id": 359,
+        "title": "Handling Last-Minute Changes"
+      },
+      {
+        "id": 360,
+        "title": "Protecting Minimum Margins"
+      },
+      {
+        "id": 361,
+        "title": "Building Trust with Small Wins"
+      },
+      {
+        "id": 362,
+        "title": "Diplomatically Challenging Assumptions"
+      },
+      {
+        "id": 363,
+        "title": "Transparent Constraint Sharing"
+      },
+      {
+        "id": 364,
+        "title": "Closing Next-Step Commitments"
+      }
+    ]
+  },
+  {
+    "id": "technical",
+    "name": "Technical, Coding & Operations",
+    "range": "0365-0416",
+    "channels": [
+      "chat",
+      "voice"
+    ],
+    "skills": [
+      {
+        "id": 365,
+        "title": "Bug Triage Summary"
+      },
+      {
+        "id": 366,
+        "title": "Root-Cause Analysis Explanation"
+      },
+      {
+        "id": 367,
+        "title": "Code Review Constructive Notes"
+      },
+      {
+        "id": 368,
+        "title": "API Error Plain-English Translation"
+      },
+      {
+        "id": 369,
+        "title": "Architecture Trade-Off Comparison"
+      },
+      {
+        "id": 370,
+        "title": "Incident Postmortem (Blameless)"
+      },
+      {
+        "id": 371,
+        "title": "PR Description Generation"
+      },
+      {
+        "id": 372,
+        "title": "Commit Message Standardization"
+      },
+      {
+        "id": 373,
+        "title": "Hardware Spec Comparison"
+      },
+      {
+        "id": 374,
+        "title": "Step-by-Step Debugging Prompts"
+      },
+      {
+        "id": 375,
+        "title": "Reproducible Step Formatting"
+      },
+      {
+        "id": 376,
+        "title": "Dependency Conflict Explanation"
+      },
+      {
+        "id": 377,
+        "title": "Version Compatibility Warnings"
+      },
+      {
+        "id": 378,
+        "title": "Security Vulnerability Alerts"
+      },
+      {
+        "id": 379,
+        "title": "Performance Bottleneck Summary"
+      },
+      {
+        "id": 380,
+        "title": "Database Schema Explanation"
+      },
+      {
+        "id": 381,
+        "title": "CLI Command Safety Warnings"
+      },
+      {
+        "id": 382,
+        "title": "Explaining Regex & Scripts Simply"
+      },
+      {
+        "id": 383,
+        "title": "Onboarding Developer Docs"
+      },
+      {
+        "id": 384,
+        "title": "Changelog Release Notes"
+      },
+      {
+        "id": 385,
+        "title": "System Downtime Status Bulletins"
+      },
+      {
+        "id": 386,
+        "title": "Backup & Recovery Instructions"
+      },
+      {
+        "id": 387,
+        "title": "Migration Rollback Plans"
+      },
+      {
+        "id": 388,
+        "title": "API Rate-Limit Explanations"
+      },
+      {
+        "id": 389,
+        "title": "Technical Debt Prioritization"
+      },
+      {
+        "id": 390,
+        "title": "Translating Business Goals to Specs"
+      },
+      {
+        "id": 391,
+        "title": "Shift Handover Operations Notes"
+      },
+      {
+        "id": 392,
+        "title": "SOP (Standard Operating Procedure) Steps"
+      },
+      {
+        "id": 393,
+        "title": "Safety Protocol Reminders"
+      },
+      {
+        "id": 394,
+        "title": "Machine Maintenance Escalation"
+      },
+      {
+        "id": 395,
+        "title": "Quality Control Defect Reports"
+      },
+      {
+        "id": 396,
+        "title": "Production Target Updates"
+      },
+      {
+        "id": 397,
+        "title": "Tooling/Fixture Issue Logging"
+      },
+      {
+        "id": 398,
+        "title": "Inventory Shortage Operational Alert"
+      },
+      {
+        "id": 399,
+        "title": "Process Improvement Suggestions"
+      },
+      {
+        "id": 400,
+        "title": "Checklist for Pre-Shift Startup"
+      },
+      {
+        "id": 401,
+        "title": "Checklist for End-of-Shift Shutdown"
+      },
+      {
+        "id": 402,
+        "title": "Explaining Tolerances & Specs"
+      },
+      {
+        "id": 403,
+        "title": "Log File Anomaly Summarization"
+      },
+      {
+        "id": 404,
+        "title": "GitHub README Polishing"
+      },
+      {
+        "id": 405,
+        "title": "Issue Label & Priority Recommendations"
+      },
+      {
+        "id": 406,
+        "title": "Environment Setup Guides"
+      },
+      {
+        "id": 407,
+        "title": "Troubleshooting Network/SIM Issues"
+      },
+      {
+        "id": 408,
+        "title": "Device Setting Walkthroughs"
+      },
+      {
+        "id": 409,
+        "title": "App Permission Safety Reviews"
+      },
+      {
+        "id": 410,
+        "title": "Battery/Hardware Fault Triage"
+      },
+      {
+        "id": 411,
+        "title": "Cloud Cost Optimization Tips"
+      },
+      {
+        "id": 412,
+        "title": "Prompt Engineering Refinements"
+      },
+      {
+        "id": 413,
+        "title": "JSON/YAML Schema Explanations"
+      },
+      {
+        "id": 414,
+        "title": "Unit Test Coverage Summaries"
+      },
+      {
+        "id": 415,
+        "title": "Deployment Go/No-Go Checklists"
+      },
+      {
+        "id": 416,
+        "title": "Automating Repetitive Status Reports"
+      }
+    ]
+  },
+  {
+    "id": "scheduling",
+    "name": "Scheduling, Planning & Coordination",
+    "range": "0417-0468",
+    "channels": [
+      "chat",
+      "voice",
+      "call",
+      "email",
+      "whatsapp"
+    ],
+    "skills": [
+      {
+        "id": 417,
+        "title": "Meeting Invite Drafting"
+      },
+      {
+        "id": 418,
+        "title": "Rescheduling with Alternatives"
+      },
+      {
+        "id": 419,
+        "title": "Buffer-Time Protection"
+      },
+      {
+        "id": 420,
+        "title": "Time-Zone Conversion & Clarity"
+      },
+      {
+        "id": 421,
+        "title": "Agenda Creation Before Meetings"
+      },
+      {
+        "id": 422,
+        "title": "Pre-Read Material Distribution"
+      },
+      {
+        "id": 423,
+        "title": "Multi-Party Slot Alignment"
+      },
+      {
+        "id": 424,
+        "title": "Travel Itinerary Summarization"
+      },
+      {
+        "id": 425,
+        "title": "Train/Flight Status Updates"
+      },
+      {
+        "id": 426,
+        "title": "PNR & Booking Confirmation Recap"
+      },
+      {
+        "id": 427,
+        "title": "Packing/Prep Checklists"
+      },
+      {
+        "id": 428,
+        "title": "Route & Traffic Time Buffers"
+      },
+      {
+        "id": 429,
+        "title": "Daily Standup / Priority Brief"
+      },
+      {
+        "id": 430,
+        "title": "End-of-Day Progress Wrap-Up"
+      },
+      {
+        "id": 431,
+        "title": "Weekly Goal Planning"
+      },
+      {
+        "id": 432,
+        "title": "Deadline Countdown Alerts"
+      },
+      {
+        "id": 433,
+        "title": "Dependency Tracking Reminders"
+      },
+      {
+        "id": 434,
+        "title": "Task Delegation with Clear Owner"
+      },
+      {
+        "id": 435,
+        "title": "Confirming Attendance (RSVP)"
+      },
+      {
+        "id": 436,
+        "title": "Late-Arrival Heads-Up Message"
+      },
+      {
+        "id": 437,
+        "title": "Running-Over Meeting Time Check"
+      },
+      {
+        "id": 438,
+        "title": "Action-Item Owner Assignment"
+      },
+      {
+        "id": 439,
+        "title": "Calendar Conflict Resolution"
+      },
+      {
+        "id": 440,
+        "title": "Focus-Time Block Protection"
+      },
+      {
+        "id": 441,
+        "title": "Reminder Prioritization (High/Low)"
+      },
+      {
+        "id": 442,
+        "title": "Recurring Event Audit"
+      },
+      {
+        "id": 443,
+        "title": "Post-Event Follow-Up Notes"
+      },
+      {
+        "id": 444,
+        "title": "Festival/Holiday Schedule Adjustments"
+      },
+      {
+        "id": 445,
+        "title": "Family Event Coordination"
+      },
+      {
+        "id": 446,
+        "title": "Errand Batching by Location"
+      },
+      {
+        "id": 447,
+        "title": "Bill/Renewal Due-Date Alerts"
+      },
+      {
+        "id": 448,
+        "title": "Subscription Cancellation Reminders"
+      },
+      {
+        "id": 449,
+        "title": "Exam/Study Timetable Structuring"
+      },
+      {
+        "id": 450,
+        "title": "Revision Milestone Pacing"
+      },
+      {
+        "id": 451,
+        "title": "Project Phase Gate Reviews"
+      },
+      {
+        "id": 452,
+        "title": "Sprint Planning Summaries"
+      },
+      {
+        "id": 453,
+        "title": "Contingency/Plan-B Scheduling"
+      },
+      {
+        "id": 454,
+        "title": "Weather-Aware Plan Adjustments"
+      },
+      {
+        "id": 455,
+        "title": "Venue/Address Confirmation"
+      },
+      {
+        "id": 456,
+        "title": "Contact Info Sharing Before Meet"
+      },
+      {
+        "id": 457,
+        "title": "Check-In Time Reminders"
+      },
+      {
+        "id": 458,
+        "title": "Layover/Connection Buffer Warnings"
+      },
+      {
+        "id": 459,
+        "title": "Document Carry Checklists"
+      },
+      {
+        "id": 460,
+        "title": "Expense Log Reminder After Trips"
+      },
+      {
+        "id": 461,
+        "title": "Shared Calendar Etiquette"
+      },
+      {
+        "id": 462,
+        "title": "Respecting Quiet Hours"
+      },
+      {
+        "id": 463,
+        "title": "Batching Non-Urgent Notifications"
+      },
+      {
+        "id": 464,
+        "title": "Urgent vs. Important Sorting"
+      },
+      {
+        "id": 465,
+        "title": "Break & Burnout Recovery Nudges"
+      },
+      {
+        "id": 466,
+        "title": "Goal Progress Percentage Tracking"
+      },
+      {
+        "id": 467,
+        "title": "Quarterly Review Prep"
+      },
+      {
+        "id": 468,
+        "title": "Closing Completed Plans Cleanly"
+      }
+    ]
+  },
+  {
+    "id": "compliance",
+    "name": "Compliance, Safety & Accessibility",
+    "range": "0469-0520",
+    "channels": [
+      "chat",
+      "voice",
+      "call",
+      "messaging",
+      "whatsapp",
+      "email"
+    ],
+    "skills": [
+      {
+        "id": 469,
+        "title": "PII Redaction before Sharing"
+      },
+      {
+        "id": 470,
+        "title": "Explicit Consent Prompting"
+      },
+      {
+        "id": 471,
+        "title": "Sensitive Action Confirmation"
+      },
+      {
+        "id": 472,
+        "title": "Hallucination Fallback (Admit Unknown)"
+      },
+      {
+        "id": 473,
+        "title": "Source/Date Attribution"
+      },
+      {
+        "id": 474,
+        "title": "Scam & Phishing Warning"
+      },
+      {
+        "id": 475,
+        "title": "OTP/Password Never-Ask Rule"
+      },
+      {
+        "id": 476,
+        "title": "Financial Risk Disclaimer"
+      },
+      {
+        "id": 477,
+        "title": "Medical/Health Safety Disclaimer"
+      },
+      {
+        "id": 478,
+        "title": "Legal Non-Advice Boundary"
+      },
+      {
+        "id": 479,
+        "title": "Data Privacy Assurance"
+      },
+      {
+        "id": 480,
+        "title": "Permission Request Transparency"
+      },
+      {
+        "id": 481,
+        "title": "Destructive Action Double-Check"
+      },
+      {
+        "id": 482,
+        "title": "External Send Confirmation"
+      },
+      {
+        "id": 483,
+        "title": "Bias-Free Neutral Phrasing"
+      },
+      {
+        "id": 484,
+        "title": "Gender-Neutral Professional Language"
+      },
+      {
+        "id": 485,
+        "title": "Inclusive Terminology Check"
+      },
+      {
+        "id": 486,
+        "title": "High-Contrast/Clean Text Layout"
+      },
+      {
+        "id": 487,
+        "title": "Screen-Reader Friendly Formatting"
+      },
+      {
+        "id": 488,
+        "title": "Avoiding Ambiguous Color-Only Cues"
+      },
+      {
+        "id": 489,
+        "title": "Plain-Language Accessibility"
+      },
+      {
+        "id": 490,
+        "title": "Bilingual Glossary Provision"
+      },
+      {
+        "id": 491,
+        "title": "Regional Script Support (Devanagari)"
+      },
+      {
+        "id": 492,
+        "title": "Hinglish Readability Balance"
+      },
+      {
+        "id": 493,
+        "title": "Cognitive-Load Reduction"
+      },
+      {
+        "id": 494,
+        "title": "Dyslexia-Friendly Short Paragraphs"
+      },
+      {
+        "id": 495,
+        "title": "Hearing-Impaired Text Alternatives"
+      },
+      {
+        "id": 496,
+        "title": "Slow/Clear Voice Option"
+      },
+      {
+        "id": 497,
+        "title": "No-Emoji Professional Mode"
+      },
+      {
+        "id": 498,
+        "title": "Safe Content Moderation"
+      },
+      {
+        "id": 499,
+        "title": "Escalating Emergency Keywords"
+      },
+      {
+        "id": 500,
+        "title": "Audit-Log Friendly Summaries"
+      },
+      {
+        "id": 501,
+        "title": "Transparent Limitation Disclosure"
+      },
+      {
+        "id": 502,
+        "title": "Avoiding Unauthorized Commitments"
+      },
+      {
+        "id": 503,
+        "title": "Verifying User Identity Cues"
+      },
+      {
+        "id": 504,
+        "title": "Flagging Outdated Rules/Dates"
+      },
+      {
+        "id": 505,
+        "title": "Distinguishing Draft vs. Final"
+      },
+      {
+        "id": 506,
+        "title": "Watermarking AI-Generated Content"
+      },
+      {
+        "id": 507,
+        "title": "Respecting Opt-Out Requests"
+      },
+      {
+        "id": 508,
+        "title": "Clear Error Recovery Steps"
+      },
+      {
+        "id": 509,
+        "title": "Never Fabricating Citations/Links"
+      },
+      {
+        "id": 510,
+        "title": "Protecting Third-Party Privacy"
+      },
+      {
+        "id": 511,
+        "title": "Confidentiality Notice Drafting"
+      },
+      {
+        "id": 512,
+        "title": "Age-Appropriate Language Filter"
+      },
+      {
+        "id": 513,
+        "title": "Anti-Manipulation Guardrails"
+      },
+      {
+        "id": 514,
+        "title": "Handling Prompt Injection Safely"
+      },
+      {
+        "id": 515,
+        "title": "Explaining Why a Request Is Blocked"
+      },
+      {
+        "id": 516,
+        "title": "Non-Preachy Refusal Phrasing"
+      },
+      {
+        "id": 517,
+        "title": "Safe Alternative Suggestion"
+      },
+      {
+        "id": 518,
+        "title": "User Control & Override Clarity"
+      },
+      {
+        "id": 519,
+        "title": "Document Version Labeling"
+      },
+      {
+        "id": 520,
+        "title": "Periodic Security Check Reminders"
+      }
+    ]
+  },
+  {
+    "id": "trading",
+    "name": "Trading, Stock Market & Quant Finance",
+    "range": "0521-0572",
+    "channels": [
+      "chat",
+      "voice"
+    ],
+    "skills": [
+      {
+        "id": 521,
+        "title": "Candlestick Pattern Recognition (Doji, Hammer, Engulfing)"
+      },
+      {
+        "id": 522,
+        "title": "Support & Resistance Zone Detection"
+      },
+      {
+        "id": 523,
+        "title": "Trendline & Channel Breakout Identification"
+      },
+      {
+        "id": 524,
+        "title": "Moving Average Crossover Analysis (SMA/EMA)"
+      },
+      {
+        "id": 525,
+        "title": "RSI Divergence & Overbought/Oversold Signals"
+      },
+      {
+        "id": 526,
+        "title": "MACD Momentum & Histogram Analysis"
+      },
+      {
+        "id": 527,
+        "title": "Bollinger Bands Volatility Squeeze Detection"
+      },
+      {
+        "id": 528,
+        "title": "Volume Profile & VWAP Intraday Analysis"
+      },
+      {
+        "id": 529,
+        "title": "Fibonacci Retracement & Extension Levels"
+      },
+      {
+        "id": 530,
+        "title": "Multi-Timeframe Trend Alignment (15m/1H/1D/1W)"
+      },
+      {
+        "id": 531,
+        "title": "Risk-to-Reward Ratio Calculation (1:2, 1:3)"
+      },
+      {
+        "id": 532,
+        "title": "Position Sizing by Account Risk %"
+      },
+      {
+        "id": 533,
+        "title": "Trailing Stop-Loss Strategy Design"
+      },
+      {
+        "id": 534,
+        "title": "Order Flow & Market Depth Interpretation"
+      },
+      {
+        "id": 535,
+        "title": "Options Chain Analysis (OI, IV, PCR)"
+      },
+      {
+        "id": 536,
+        "title": "Options Greeks Calculation (Delta, Gamma, Theta, Vega)"
+      },
+      {
+        "id": 537,
+        "title": "Iron Condor & Straddle Strategy Structuring"
+      },
+      {
+        "id": 538,
+        "title": "Covered Call & Protective Put Hedging"
+      },
+      {
+        "id": 539,
+        "title": "Intraday vs. Swing vs. Positional Trade Planning"
+      },
+      {
+        "id": 540,
+        "title": "Scalping Setup Validation & Slippage Control"
+      },
+      {
+        "id": 541,
+        "title": "Gap-Up & Gap-Down Opening Strategy"
+      },
+      {
+        "id": 542,
+        "title": "Pre-Market & Post-Market Movers Briefing"
+      },
+      {
+        "id": 543,
+        "title": "Earnings Report & Quarterly Results Summary"
+      },
+      {
+        "id": 544,
+        "title": "Fundamental Analysis (P/E, P/B, ROE, Debt/Equity)"
+      },
+      {
+        "id": 545,
+        "title": "Discounted Cash Flow (DCF) Valuation Check"
+      },
+      {
+        "id": 546,
+        "title": "Sector Rotation & Relative Strength Analysis"
+      },
+      {
+        "id": 547,
+        "title": "Macroeconomic News Impact (RBI Policy, CPI, Fed)"
+      },
+      {
+        "id": 548,
+        "title": "Currency & Forex Pair Correlation Analysis"
+      },
+      {
+        "id": 549,
+        "title": "Commodity Trading Analysis (Gold, Silver, Crude)"
+      },
+      {
+        "id": 550,
+        "title": "Crypto Market Sentiment & On-Chain Metrics"
+      },
+      {
+        "id": 551,
+        "title": "Backtesting Strategy Logic & Drawdown Metrics"
+      },
+      {
+        "id": 552,
+        "title": "Sharpe Ratio & Sortino Ratio Evaluation"
+      },
+      {
+        "id": 553,
+        "title": "Monte Carlo Simulation for Portfolio Risk"
+      },
+      {
+        "id": 554,
+        "title": "Portfolio Rebalancing & Asset Allocation"
+      },
+      {
+        "id": 555,
+        "title": "Tax-Loss Harvesting & STCG/LTCG Awareness"
+      },
+      {
+        "id": 556,
+        "title": "Dividend Yield & Payout Ratio Screening"
+      },
+      {
+        "id": 557,
+        "title": "IPO Prospectus & GMP Risk Evaluation"
+      },
+      {
+        "id": 558,
+        "title": "Trading Journal Auto-Logging & Tagging"
+      },
+      {
+        "id": 559,
+        "title": "Emotional Trading & Revenge-Trade Alerts"
+      },
+      {
+        "id": 560,
+        "title": "FOMO & Overtrading Guardrail Warnings"
+      },
+      {
+        "id": 561,
+        "title": "Brokerage, STT & Slippage Cost Estimator"
+      },
+      {
+        "id": 562,
+        "title": "API Trading Bot Logic (Webhook/REST)"
+      },
+      {
+        "id": 563,
+        "title": "Paper Trading Simulation & Performance Review"
+      },
+      {
+        "id": 564,
+        "title": "Correlation Matrix for Diversification"
+      },
+      {
+        "id": 565,
+        "title": "VaR (Value at Risk) Calculation"
+      },
+      {
+        "id": 566,
+        "title": "Pairs Trading & Statistical Arbitrage Logic"
+      },
+      {
+        "id": 567,
+        "title": "Liquidity & Bid-Ask Spread Check"
+      },
+      {
+        "id": 568,
+        "title": "Stop-Hunt & Liquidity Sweep Identification"
+      },
+      {
+        "id": 569,
+        "title": "Economic Calendar Event Reminders"
+      },
+      {
+        "id": 570,
+        "title": "Watchlist Screening & Alert Automation"
+      },
+      {
+        "id": 571,
+        "title": "Bear Market Capital Preservation Rules"
+      },
+      {
+        "id": 572,
+        "title": "Trading Plan Compliance Audit"
+      }
+    ]
+  },
+  {
+    "id": "ml_ai",
+    "name": "Machine Learning, Deep Learning & AI Engineering",
+    "range": "0573-0624",
+    "channels": [
+      "chat",
+      "voice"
+    ],
+    "skills": [
+      {
+        "id": 573,
+        "title": "Problem Framing (Classification vs. Regression vs. Clustering)"
+      },
+      {
+        "id": 574,
+        "title": "Exploratory Data Analysis (EDA) Automation"
+      },
+      {
+        "id": 575,
+        "title": "Data Cleaning & Missing Value Imputation"
+      },
+      {
+        "id": 576,
+        "title": "Outlier Detection (IQR, Z-score, Isolation Forest)"
+      },
+      {
+        "id": 577,
+        "title": "Feature Engineering & Interaction Terms"
+      },
+      {
+        "id": 578,
+        "title": "Feature Scaling (StandardScaler, MinMax, Robust)"
+      },
+      {
+        "id": 579,
+        "title": "Categorical Encoding (One-Hot, Target, Ordinal)"
+      },
+      {
+        "id": 580,
+        "title": "Class Imbalance Handling (SMOTE, Class Weights)"
+      },
+      {
+        "id": 581,
+        "title": "Train-Validation-Test Split & Stratification"
+      },
+      {
+        "id": 582,
+        "title": "K-Fold & Time-Series Cross-Validation"
+      },
+      {
+        "id": 583,
+        "title": "Linear & Logistic Regression Modeling"
+      },
+      {
+        "id": 584,
+        "title": "Decision Trees, Random Forest & XGBoost"
+      },
+      {
+        "id": 585,
+        "title": "LightGBM & CatBoost Hyperparameter Tuning"
+      },
+      {
+        "id": 586,
+        "title": "Support Vector Machines (SVM) & Kernels"
+      },
+      {
+        "id": 587,
+        "title": "K-Means, DBSCAN & Hierarchical Clustering"
+      },
+      {
+        "id": 588,
+        "title": "Dimensionality Reduction (PCA, t-SNE, UMAP)"
+      },
+      {
+        "id": 589,
+        "title": "Neural Network Architecture Design (MLP/CNN/RNN)"
+      },
+      {
+        "id": 590,
+        "title": "Transformer & Self-Attention Implementation"
+      },
+      {
+        "id": 591,
+        "title": "Transfer Learning & Fine-Tuning Pretrained Models"
+      },
+      {
+        "id": 592,
+        "title": "LoRA & QLoRA Parameter-Efficient Fine-Tuning"
+      },
+      {
+        "id": 593,
+        "title": "LLM Prompt Engineering (Zero-shot, Few-shot, CoT)"
+      },
+      {
+        "id": 594,
+        "title": "RAG (Retrieval-Augmented Generation) Pipeline"
+      },
+      {
+        "id": 595,
+        "title": "Vector Database Indexing (FAISS, Chroma, Pinecone)"
+      },
+      {
+        "id": 596,
+        "title": "Embedding Model Selection & Chunking Strategy"
+      },
+      {
+        "id": 597,
+        "title": "Hybrid Search (BM25 + Dense Vector Reranking)"
+      },
+      {
+        "id": 598,
+        "title": "AI Agent Tool-Calling & Function Schemas"
+      },
+      {
+        "id": 599,
+        "title": "Multi-Agent Orchestration & Routing"
+      },
+      {
+        "id": 600,
+        "title": "Structured Output Enforcement (JSON Schema/Pydantic)"
+      },
+      {
+        "id": 601,
+        "title": "Model Evaluation (Accuracy, F1, ROC-AUC, RMSE)"
+      },
+      {
+        "id": 602,
+        "title": "Confusion Matrix & Error Analysis"
+      },
+      {
+        "id": 603,
+        "title": "SHAP & LIME Model Explainability"
+      },
+      {
+        "id": 604,
+        "title": "Bias, Fairness & Drift Detection"
+      },
+      {
+        "id": 605,
+        "title": "Overfitting & Underfitting Diagnostics"
+      },
+      {
+        "id": 606,
+        "title": "Regularization (L1/L2, Dropout, Early Stopping)"
+      },
+      {
+        "id": 607,
+        "title": "Learning Rate Scheduling & Warmup"
+      },
+      {
+        "id": 608,
+        "title": "Gradient Clipping & Mixed Precision (FP16/BF16)"
+      },
+      {
+        "id": 609,
+        "title": "Computer Vision (YOLO, OpenCV, Segmentation)"
+      },
+      {
+        "id": 610,
+        "title": "NLP Pipelines (NER, Sentiment, Summarization)"
+      },
+      {
+        "id": 611,
+        "title": "Speech-to-Text (Whisper) & TTS Integration"
+      },
+      {
+        "id": 612,
+        "title": "Reinforcement Learning Basics (Q-Learning, PPO)"
+      },
+      {
+        "id": 613,
+        "title": "Time-Series Forecasting (ARIMA, Prophet, LSTM)"
+      },
+      {
+        "id": 614,
+        "title": "Anomaly Detection in Logs & Sensors"
+      },
+      {
+        "id": 615,
+        "title": "Recommendation Systems (Collaborative/Content)"
+      },
+      {
+        "id": 616,
+        "title": "Model Quantization (INT8/INT4, GGUF)"
+      },
+      {
+        "id": 617,
+        "title": "ONNX Export & Inference Optimization"
+      },
+      {
+        "id": 618,
+        "title": "FastAPI Model Serving & Batching"
+      },
+      {
+        "id": 619,
+        "title": "MLflow / Weights & Biases Experiment Tracking"
+      },
+      {
+        "id": 620,
+        "title": "Dataset Versioning (DVC)"
+      },
+      {
+        "id": 621,
+        "title": "LLM Evaluation & Hallucination Benchmarks"
+      },
+      {
+        "id": 622,
+        "title": "Token Usage & Cost Optimization"
+      },
+      {
+        "id": 623,
+        "title": "Guardrails & Prompt-Injection Defense"
+      },
+      {
+        "id": 624,
+        "title": "Edge AI Deployment on Mobile/CPU"
+      }
+    ]
+  },
+  {
+    "id": "cybersecurity",
+    "name": "Cybersecurity, Ethical Hacking & Privacy",
+    "range": "0625-0676",
+    "channels": [
+      "chat",
+      "voice",
+      "messaging",
+      "email"
+    ],
+    "skills": [
+      {
+        "id": 625,
+        "title": "Network Scanning & Port Analysis (Nmap Concepts)"
+      },
+      {
+        "id": 626,
+        "title": "Vulnerability Assessment & CVSS Scoring"
+      },
+      {
+        "id": 627,
+        "title": "OWASP Top 10 Web Risk Identification"
+      },
+      {
+        "id": 628,
+        "title": "SQL Injection Detection & Parameterized Queries"
+      },
+      {
+        "id": 629,
+        "title": "Cross-Site Scripting (XSS) Prevention"
+      },
+      {
+        "id": 630,
+        "title": "CSRF Token & SameSite Cookie Review"
+      },
+      {
+        "id": 631,
+        "title": "Authentication & Session Security Audit"
+      },
+      {
+        "id": 632,
+        "title": "JWT Token Verification & Expiry Checks"
+      },
+      {
+        "id": 633,
+        "title": "Password Hashing Best Practices (Argon2/bcrypt)"
+      },
+      {
+        "id": 634,
+        "title": "Multi-Factor Authentication (2FA/MFA) Setup"
+      },
+      {
+        "id": 635,
+        "title": "Phishing Email & URL Analysis"
+      },
+      {
+        "id": 636,
+        "title": "Social Engineering Red-Flag Detection"
+      },
+      {
+        "id": 637,
+        "title": "SSL/TLS Certificate & HTTPS Configuration"
+      },
+      {
+        "id": 638,
+        "title": "API Security (Rate Limiting, AuthZ, BOLA)"
+      },
+      {
+        "id": 639,
+        "title": "Linux Privilege Escalation Concepts"
+      },
+      {
+        "id": 640,
+        "title": "Firewall Rules & UFW/iptables Guidance"
+      },
+      {
+        "id": 641,
+        "title": "DNS Security (SPF, DKIM, DMARC)"
+      },
+      {
+        "id": 642,
+        "title": "Encryption Standards (AES-256, RSA, ECC)"
+      },
+      {
+        "id": 643,
+        "title": "Secure File Transfer (SFTP, SSH Keys)"
+      },
+      {
+        "id": 644,
+        "title": "Malware & Suspicious Process Indicators"
+      },
+      {
+        "id": 645,
+        "title": "Incident Response Playbook Steps"
+      },
+      {
+        "id": 646,
+        "title": "Log Analysis for Brute-Force Attacks"
+      },
+      {
+        "id": 647,
+        "title": "SIEM Alert Triage Basics"
+      },
+      {
+        "id": 648,
+        "title": "Penetration Testing Report Writing"
+      },
+      {
+        "id": 649,
+        "title": "Bug Bounty Scope & Responsible Disclosure"
+      },
+      {
+        "id": 650,
+        "title": "OSINT (Open-Source Intelligence) Methodology"
+      },
+      {
+        "id": 651,
+        "title": "Wi-Fi Security Auditing (WPA2/WPA3)"
+      },
+      {
+        "id": 652,
+        "title": "Mobile App Permission & Privacy Review"
+      },
+      {
+        "id": 653,
+        "title": "Browser Hardening & Tracker Blocking"
+      },
+      {
+        "id": 654,
+        "title": "VPN & Zero-Trust Network Basics"
+      },
+      {
+        "id": 655,
+        "title": "Secrets Management (.env, Vault, Key Rotation)"
+      },
+      {
+        "id": 656,
+        "title": "Git Repository Leak Scanning"
+      },
+      {
+        "id": 657,
+        "title": "Container & Docker Security Scanning"
+      },
+      {
+        "id": 658,
+        "title": "Cloud IAM Least-Privilege Auditing"
+      },
+      {
+        "id": 659,
+        "title": "Backup Strategy (3-2-1 Rule) & Ransomware Defense"
+      },
+      {
+        "id": 660,
+        "title": "Two-Step Verification Recovery Planning"
+      },
+      {
+        "id": 661,
+        "title": "SIM Swap & Banking Fraud Prevention"
+      },
+      {
+        "id": 662,
+        "title": "UPI & Digital Payment Safety Checks"
+      },
+      {
+        "id": 663,
+        "title": "Social Media Account Hardening"
+      },
+      {
+        "id": 664,
+        "title": "Data Anonymization & Masking Techniques"
+      },
+      {
+        "id": 665,
+        "title": "GDPR / DPDP Act India Awareness"
+      },
+      {
+        "id": 666,
+        "title": "Threat Modeling (STRIDE Framework)"
+      },
+      {
+        "id": 667,
+        "title": "Code Static Analysis (SAST) Triage"
+      },
+      {
+        "id": 668,
+        "title": "Dependency Vulnerability Patching"
+      },
+      {
+        "id": 669,
+        "title": "Endpoint Protection Best Practices"
+      },
+      {
+        "id": 670,
+        "title": "Network Packet Capture (Wireshark) Basics"
+      },
+      {
+        "id": 671,
+        "title": "CTF Writeup & Exploit Concept Explanation"
+      },
+      {
+        "id": 672,
+        "title": "Digital Forensics Evidence Preservation"
+      },
+      {
+        "id": 673,
+        "title": "Hardware Key (FIDO2/Passkey) Guidance"
+      },
+      {
+        "id": 674,
+        "title": "Dark Web Breach Exposure Check Guidance"
+      },
+      {
+        "id": 675,
+        "title": "Security Awareness Quiz & Training"
+      },
+      {
+        "id": 676,
+        "title": "Zero-Trust Device Onboarding Checklist"
+      }
+    ]
+  },
+  {
+    "id": "software_dev",
+    "name": "Software Development, Web & Mobile Apps",
+    "range": "0677-0728",
+    "channels": [
+      "chat",
+      "voice"
+    ],
+    "skills": [
+      {
+        "id": 677,
+        "title": "Python Clean Code & PEP 8 Refactoring"
+      },
+      {
+        "id": 678,
+        "title": "JavaScript / TypeScript Modern Patterns"
+      },
+      {
+        "id": 679,
+        "title": "React / Next.js Component Architecture"
+      },
+      {
+        "id": 680,
+        "title": "HTML5 & Responsive CSS/Tailwind Layout"
+      },
+      {
+        "id": 681,
+        "title": "Node.js & Express REST API Design"
+      },
+      {
+        "id": 682,
+        "title": "FastAPI / Flask Backend Scaffolding"
+      },
+      {
+        "id": 683,
+        "title": "SQL Query Optimization & Indexing"
+      },
+      {
+        "id": 684,
+        "title": "NoSQL Schema Design (MongoDB, Firestore)"
+      },
+      {
+        "id": 685,
+        "title": "Git Branching, Rebasing & Merge Conflict Fix"
+      },
+      {
+        "id": 686,
+        "title": "GitHub Actions CI/CD Pipeline Setup"
+      },
+      {
+        "id": 687,
+        "title": "Unit Testing (pytest, Jest) Generation"
+      },
+      {
+        "id": 688,
+        "title": "Integration & End-to-End Testing"
+      },
+      {
+        "id": 689,
+        "title": "API Documentation (OpenAPI/Swagger)"
+      },
+      {
+        "id": 690,
+        "title": "Webhook Receiver & Signature Validation"
+      },
+      {
+        "id": 691,
+        "title": "Authentication Flows (OAuth 2.0, Firebase Auth)"
+      },
+      {
+        "id": 692,
+        "title": "Real-Time WebSockets & Push Notifications"
+      },
+      {
+        "id": 693,
+        "title": "Android / Flutter UI State Management"
+      },
+      {
+        "id": 694,
+        "title": "Local Storage & SQLite Offline Sync"
+      },
+      {
+        "id": 695,
+        "title": "Caching Strategies (Redis, In-Memory)"
+      },
+      {
+        "id": 696,
+        "title": "Pagination, Filtering & Sorting APIs"
+      },
+      {
+        "id": 697,
+        "title": "Error Handling & Structured Logging"
+      },
+      {
+        "id": 698,
+        "title": "Environment Config & Feature Flags"
+      },
+      {
+        "id": 699,
+        "title": "GraphQL Query & Resolver Design"
+      },
+      {
+        "id": 700,
+        "title": "Background Jobs & Task Queues (Celery)"
+      },
+      {
+        "id": 701,
+        "title": "Web Scraping Ethics & BeautifulSoup/Playwright"
+      },
+      {
+        "id": 702,
+        "title": "PDF/Excel/CSV Automation Scripts"
+      },
+      {
+        "id": 703,
+        "title": "Regex Pattern Building & Testing"
+      },
+      {
+        "id": 704,
+        "title": "CLI Tool Creation (argparse/Typer)"
+      },
+      {
+        "id": 705,
+        "title": "Desktop Automation (PyAutoGUI, Task Scheduler)"
+      },
+      {
+        "id": 706,
+        "title": "Design Patterns (Factory, Singleton, Observer)"
+      },
+      {
+        "id": 707,
+        "title": "SOLID Principles Code Review"
+      },
+      {
+        "id": 708,
+        "title": "Async/Await & Concurrency Debugging"
+      },
+      {
+        "id": 709,
+        "title": "Memory Leak & CPU Profiling"
+      },
+      {
+        "id": 710,
+        "title": "Database Migration Scripts"
+      },
+      {
+        "id": 711,
+        "title": "Microservices vs. Monolith Trade-offs"
+      },
+      {
+        "id": 712,
+        "title": "CORS & Reverse Proxy (Nginx) Setup"
+      },
+      {
+        "id": 713,
+        "title": "Accessibility (ARIA & Keyboard Nav)"
+      },
+      {
+        "id": 714,
+        "title": "Internationalization (i18n) Setup"
+      },
+      {
+        "id": 715,
+        "title": "SEO Meta Tags & Sitemap Generation"
+      },
+      {
+        "id": 716,
+        "title": "Performance Auditing (Core Web Vitals)"
+      },
+      {
+        "id": 717,
+        "title": "Chrome Extension Scaffolding"
+      },
+      {
+        "id": 718,
+        "title": "Telegram / WhatsApp Bot Integration"
+      },
+      {
+        "id": 719,
+        "title": "Voice UI & Speech Recognition Integration"
+      },
+      {
+        "id": 720,
+        "title": "Payment Gateway Integration (Razorpay/UPI)"
+      },
+      {
+        "id": 721,
+        "title": "Rate-Limit & Retry Backoff Implementation"
+      },
+      {
+        "id": 722,
+        "title": "Monorepo Structure & Package Management"
+      },
+      {
+        "id": 723,
+        "title": "Refactoring Legacy Code Safely"
+      },
+      {
+        "id": 724,
+        "title": "Technical Design Doc (RFC) Drafting"
+      },
+      {
+        "id": 725,
+        "title": "Codebase Onboarding Walkthrough"
+      },
+      {
+        "id": 726,
+        "title": "Dependency Audit & Upgrade Plan"
+      },
+      {
+        "id": 727,
+        "title": "Bug Reproduction Script Writing"
+      },
+      {
+        "id": 728,
+        "title": "Release Versioning (SemVer) Management"
+      }
+    ]
+  },
+  {
+    "id": "data_science",
+    "name": "Data Science, Analytics & BI",
+    "range": "0729-0780",
+    "channels": [
+      "chat",
+      "messaging",
+      "email"
+    ],
+    "skills": [
+      {
+        "id": 729,
+        "title": "KPI & Metric Definition Frameworks"
+      },
+      {
+        "id": 730,
+        "title": "SQL Window Functions & CTEs"
+      },
+      {
+        "id": 731,
+        "title": "Pandas DataFrame Wrangling & Pivoting"
+      },
+      {
+        "id": 732,
+        "title": "NumPy Vectorized Array Computation"
+      },
+      {
+        "id": 733,
+        "title": "Excel Formulas (XLOOKUP, INDEX/MATCH, SUMIFS)"
+      },
+      {
+        "id": 734,
+        "title": "Power Query & Data Cleaning Flows"
+      },
+      {
+        "id": 735,
+        "title": "Cohort & Retention Analysis"
+      },
+      {
+        "id": 736,
+        "title": "Funnel Conversion Drop-Off Analysis"
+      },
+      {
+        "id": 737,
+        "title": "A/B Testing & Statistical Significance (p-value)"
+      },
+      {
+        "id": 738,
+        "title": "Confidence Intervals & Sample Size Sizing"
+      },
+      {
+        "id": 739,
+        "title": "Correlation vs. Causation Checks"
+      },
+      {
+        "id": 740,
+        "title": "Seasonality & Trend Decomposition"
+      },
+      {
+        "id": 741,
+        "title": "Customer Segmentation (RFM Analysis)"
+      },
+      {
+        "id": 742,
+        "title": "Churn Prediction Insights"
+      },
+      {
+        "id": 743,
+        "title": "Sales Forecasting & Pipeline Coverage"
+      },
+      {
+        "id": 744,
+        "title": "Unit Economics Modeling (CAC, LTV, Payback)"
+      },
+      {
+        "id": 745,
+        "title": "Dashboard Layout & Chart Selection"
+      },
+      {
+        "id": 746,
+        "title": "Data Storytelling for Non-Technical Leaders"
+      },
+      {
+        "id": 747,
+        "title": "Survey Design & Bias Mitigation"
+      },
+      {
+        "id": 748,
+        "title": "Google Sheets Automation & Formulas"
+      },
+      {
+        "id": 749,
+        "title": "Data Quality & Schema Validation"
+      },
+      {
+        "id": 750,
+        "title": "ETL / ELT Pipeline Architecture"
+      },
+      {
+        "id": 751,
+        "title": "Data Warehouse Modeling (Star/Snowflake)"
+      },
+      {
+        "id": 752,
+        "title": "Real-Time Streaming Analytics Basics"
+      },
+      {
+        "id": 753,
+        "title": "Geospatial & Map Visualization"
+      },
+      {
+        "id": 754,
+        "title": "Pareto (80/20) Contribution Analysis"
+      },
+      {
+        "id": 755,
+        "title": "Benchmarking & Percentile Ranking"
+      },
+      {
+        "id": 756,
+        "title": "Variance Analysis (Actual vs. Budget)"
+      },
+      {
+        "id": 757,
+        "title": "Inventory Turnover & ABC Analysis"
+      },
+      {
+        "id": 758,
+        "title": "Pricing Elasticity Estimation"
+      },
+      {
+        "id": 759,
+        "title": "Attribution Modeling (First/Last/Multi-Touch)"
+      },
+      {
+        "id": 760,
+        "title": "Synthetic Test Data Generation"
+      },
+      {
+        "id": 761,
+        "title": "CSV/JSON/Parquet Format Conversion"
+      },
+      {
+        "id": 762,
+        "title": "Automated Weekly Analytics Reports"
+      },
+      {
+        "id": 763,
+        "title": "Outlier & Fraud Pattern Highlighting"
+      },
+      {
+        "id": 764,
+        "title": "Root-Cause Drill-Down Analysis"
+      },
+      {
+        "id": 765,
+        "title": "Executive Scorecard Creation"
+      },
+      {
+        "id": 766,
+        "title": "Metadata & Data Dictionary Writing"
+      },
+      {
+        "id": 767,
+        "title": "Handling Time-Zone Alignment in Logs"
+      },
+      {
+        "id": 768,
+        "title": "Deduplication & Fuzzy Matching"
+      },
+      {
+        "id": 769,
+        "title": "Text Analytics & Keyword Extraction"
+      },
+      {
+        "id": 770,
+        "title": "Sentiment Trend Tracking"
+      },
+      {
+        "id": 771,
+        "title": "Graph/Network Relationship Analysis"
+      },
+      {
+        "id": 772,
+        "title": "Monte Carlo Scenario Modeling"
+      },
+      {
+        "id": 773,
+        "title": "Sensitivity & What-If Analysis"
+      },
+      {
+        "id": 774,
+        "title": "Benchmark KPI Tracking (OKRs)"
+      },
+      {
+        "id": 775,
+        "title": "Data Governance & Access Matrix"
+      },
+      {
+        "id": 776,
+        "title": "Missing Data Impact Reporting"
+      },
+      {
+        "id": 777,
+        "title": "Reporting Cadence Standardization"
+      },
+      {
+        "id": 778,
+        "title": "Visual Hierarchy for Charts"
+      },
+      {
+        "id": 779,
+        "title": "Presenting Data Uncertainty Honestly"
+      },
+      {
+        "id": 780,
+        "title": "Decision Memo from Raw Tables"
+      }
+    ]
+  },
+  {
+    "id": "cloud_devops",
+    "name": "Cloud, DevOps & System Administration",
+    "range": "0781-0832",
+    "channels": [
+      "chat",
+      "voice"
+    ],
+    "skills": [
+      {
+        "id": 781,
+        "title": "Docker Containerization & Dockerfile Optimization"
+      },
+      {
+        "id": 782,
+        "title": "Docker Compose Multi-Service Setup"
+      },
+      {
+        "id": 783,
+        "title": "Kubernetes Pod, Service & Deployment Basics"
+      },
+      {
+        "id": 784,
+        "title": "Linux Shell Scripting (Bash)"
+      },
+      {
+        "id": 785,
+        "title": "Cron Jobs & Automated Scheduling"
+      },
+      {
+        "id": 786,
+        "title": "SSH Tunneling & Key Management"
+      },
+      {
+        "id": 787,
+        "title": "Cloud VM Provisioning (GCP/AWS/Azure)"
+      },
+      {
+        "id": 788,
+        "title": "Object Storage & Lifecycle Rules (S3/GCS)"
+      },
+      {
+        "id": 789,
+        "title": "Serverless Functions (Cloud Run, Lambda)"
+      },
+      {
+        "id": 790,
+        "title": "Load Balancing & Auto-Scaling Concepts"
+      },
+      {
+        "id": 791,
+        "title": "DNS Record Management (A, CNAME, TXT, MX)"
+      },
+      {
+        "id": 792,
+        "title": "Nginx / Caddy Reverse Proxy Config"
+      },
+      {
+        "id": 793,
+        "title": "Systemd Service Management & Logs"
+      },
+      {
+        "id": 794,
+        "title": "Monitoring & Alerting (Prometheus/Grafana)"
+      },
+      {
+        "id": 795,
+        "title": "Uptime Checks & Health Endpoints"
+      },
+      {
+        "id": 796,
+        "title": "Infrastructure as Code (Terraform Basics)"
+      },
+      {
+        "id": 797,
+        "title": "Secret Injection in CI/CD Pipelines"
+      },
+      {
+        "id": 798,
+        "title": "Log Rotation & Disk Space Cleanup"
+      },
+      {
+        "id": 799,
+        "title": "Windows PowerShell Automation"
+      },
+      {
+        "id": 800,
+        "title": "Windows Performance & Startup Triage"
+      },
+      {
+        "id": 801,
+        "title": "Backup Verification & Restore Drills"
+      },
+      {
+        "id": 802,
+        "title": "Zero-Downtime Deployment Strategies"
+      },
+      {
+        "id": 803,
+        "title": "Blue-Green & Canary Rollouts"
+      },
+      {
+        "id": 804,
+        "title": "Cloud Billing & Free-Tier Optimization"
+      },
+      {
+        "id": 805,
+        "title": "CDN Configuration & Caching Rules"
+      },
+      {
+        "id": 806,
+        "title": "Database Backup Automation (pg_dump)"
+      },
+      {
+        "id": 807,
+        "title": "VPN Setup (WireGuard/OpenVPN)"
+      },
+      {
+        "id": 808,
+        "title": "Network Diagnostics (ping, traceroute, curl)"
+      },
+      {
+        "id": 809,
+        "title": "Firewall & Security Group Rules"
+      },
+      {
+        "id": 810,
+        "title": "SSL Auto-Renewal (Let's Encrypt)"
+      },
+      {
+        "id": 811,
+        "title": "Git Server & Self-Hosted Runner Setup"
+      },
+      {
+        "id": 812,
+        "title": "Artifact Registry Management"
+      },
+      {
+        "id": 813,
+        "title": "Incident Escalation & Runbook Writing"
+      },
+      {
+        "id": 814,
+        "title": "Capacity Planning & Quota Tracking"
+      },
+      {
+        "id": 815,
+        "title": "Container Image Size Reduction"
+      },
+      {
+        "id": 816,
+        "title": "Environment Parity (Dev/Staging/Prod)"
+      },
+      {
+        "id": 817,
+        "title": "Port Forwarding & Localhost Tunneling"
+      },
+      {
+        "id": 818,
+        "title": "Hardware Temperature & SMART Disk Check"
+      },
+      {
+        "id": 819,
+        "title": "Driver & BIOS Update Safety Guidance"
+      },
+      {
+        "id": 820,
+        "title": "Laptop Battery Health Optimization"
+      },
+      {
+        "id": 821,
+        "title": "Android ADB Diagnostics & Backup"
+      },
+      {
+        "id": 822,
+        "title": "Phone Storage Cleanup & App Audit"
+      },
+      {
+        "id": 823,
+        "title": "Dual-Boot & Partition Safety Guidance"
+      },
+      {
+        "id": 824,
+        "title": "Virtual Machine Setup (WSL2/VirtualBox)"
+      },
+      {
+        "id": 825,
+        "title": "Package Manager Troubleshooting (pip/npm/apt)"
+      },
+      {
+        "id": 826,
+        "title": "SSL Pinning & Proxy Debug Basics"
+      },
+      {
+        "id": 827,
+        "title": "Disaster Recovery (RTO/RPO) Planning"
+      },
+      {
+        "id": 828,
+        "title": "Cost Alert Budgets & Anomaly Flags"
+      },
+      {
+        "id": 829,
+        "title": "Service Mesh Concepts Overview"
+      },
+      {
+        "id": 830,
+        "title": "High Availability Architecture Design"
+      },
+      {
+        "id": 831,
+        "title": "Audit Trail & Access Logging"
+      },
+      {
+        "id": 832,
+        "title": "Post-Deployment Smoke Test Checklist"
+      }
+    ]
+  },
+  {
+    "id": "automation",
+    "name": "AI Automation, Device Control & Personal Agents",
+    "range": "0833-0884",
+    "channels": [
+      "chat",
+      "voice",
+      "call",
+      "messaging",
+      "whatsapp"
+    ],
+    "skills": [
+      {
+        "id": 833,
+        "title": "Voice Wake-Word & Command Routing"
+      },
+      {
+        "id": 834,
+        "title": "Smart App Launch & Deep-Linking"
+      },
+      {
+        "id": 835,
+        "title": "System Setting Toggle Suggestions (Wi-Fi/BT/DND)"
+      },
+      {
+        "id": 836,
+        "title": "Automated Morning Briefing Generation"
+      },
+      {
+        "id": 837,
+        "title": "Automated Evening Recap & Tomorrow Plan"
+      },
+      {
+        "id": 838,
+        "title": "Smart Call Screening & Auto-Text"
+      },
+      {
+        "id": 839,
+        "title": "Hands-Free Message Readout & Reply"
+      },
+      {
+        "id": 840,
+        "title": "Clipboard Manager & Smart Paste"
+      },
+      {
+        "id": 841,
+        "title": "Auto-Tagging & Organizing Notes/Files"
+      },
+      {
+        "id": 842,
+        "title": "Receipt & Bill OCR Extraction"
+      },
+      {
+        "id": 843,
+        "title": "Screenshot Text Extraction & Summary"
+      },
+      {
+        "id": 844,
+        "title": "Auto-Reminder from Chat Deadlines"
+      },
+      {
+        "id": 845,
+        "title": "Multi-Step Workflow Chaining (Zapier/n8n/Make)"
+      },
+      {
+        "id": 846,
+        "title": "Webhook-to-Notification Routing"
+      },
+      {
+        "id": 847,
+        "title": "Email Triage (Priority/Newsletter/Spam)"
+      },
+      {
+        "id": 848,
+        "title": "Smart Calendar Slot Auto-Suggestion"
+      },
+      {
+        "id": 849,
+        "title": "File Renaming & Folder Cleanup Scripts"
+      },
+      {
+        "id": 850,
+        "title": "PDF Splitting, Merging & Compression"
+      },
+      {
+        "id": 851,
+        "title": "Voice-to-Structured-Task Conversion"
+      },
+      {
+        "id": 852,
+        "title": "Context-Aware Notification Filtering"
+      },
+      {
+        "id": 853,
+        "title": "Location-Based Reminder Triggers"
+      },
+      {
+        "id": 854,
+        "title": "Battery-Saver Automation Profiles"
+      },
+      {
+        "id": 855,
+        "title": "Focus-Mode App Blocking Schedules"
+      },
+      {
+        "id": 856,
+        "title": "Auto-Drafting Replies from Past Style"
+      },
+      {
+        "id": 857,
+        "title": "Knowledge Base Syncing (Markdown/Notion/Keep)"
+      },
+      {
+        "id": 858,
+        "title": "Daily Habit Check-In & Streak Tracking"
+      },
+      {
+        "id": 859,
+        "title": "Expense Capture from SMS/Alerts"
+      },
+      {
+        "id": 860,
+        "title": "Travel PNR Auto-Tracking Prompts"
+      },
+      {
+        "id": 861,
+        "title": "Meeting Recording Transcript Action Items"
+      },
+      {
+        "id": 862,
+        "title": "Contact Deduplication & Merge Suggestions"
+      },
+      {
+        "id": 863,
+        "title": "Auto-Backup Trigger Reminders"
+      },
+      {
+        "id": 864,
+        "title": "Smart Music/Media Queue Suggestions"
+      },
+      {
+        "id": 865,
+        "title": "Hardware Button Workaround Shortcuts"
+      },
+      {
+        "id": 866,
+        "title": "Assistive Touch & Accessibility Macros"
+      },
+      {
+        "id": 867,
+        "title": "Quick-Phrase Text Expansion"
+      },
+      {
+        "id": 868,
+        "title": "Cross-Device Link Handoff"
+      },
+      {
+        "id": 869,
+        "title": "Offline-First Fallback Responses"
+      },
+      {
+        "id": 870,
+        "title": "Tool Permission Safety Gate"
+      },
+      {
+        "id": 871,
+        "title": "Undo/Rollback for Recent Agent Actions"
+      },
+      {
+        "id": 872,
+        "title": "Agent Memory Review & Edit Commands"
+      },
+      {
+        "id": 873,
+        "title": "Custom Persona & Tone Switching"
+      },
+      {
+        "id": 874,
+        "title": "Multi-Language Live Translation Mode"
+      },
+      {
+        "id": 875,
+        "title": "Smart Timer, Alarm & Stopwatch Chaining"
+      },
+      {
+        "id": 876,
+        "title": "Grocery & Shopping List Sync"
+      },
+      {
+        "id": 877,
+        "title": "Package Delivery Status Extraction"
+      },
+      {
+        "id": 878,
+        "title": "Subscription Renewal Radar"
+      },
+      {
+        "id": 879,
+        "title": "Weather-Triggered Commute Alerts"
+      },
+      {
+        "id": 880,
+        "title": "Recurring Bill Split Calculation"
+      },
+      {
+        "id": 881,
+        "title": "Voice Dictation Cleanup & Punctuation"
+      },
+      {
+        "id": 882,
+        "title": "Smart FAQ Lookup from Personal Docs"
+      },
+      {
+        "id": 883,
+        "title": "Agent Self-Diagnostic Health Check"
+      },
+      {
+        "id": 884,
+        "title": "Weekly Automation ROI Review"
+      }
+    ]
+  },
+  {
+    "id": "business_finance",
+    "name": "Business, E-Commerce & Personal Finance",
+    "range": "0885-0936",
+    "channels": [
+      "chat",
+      "messaging",
+      "email",
+      "whatsapp"
+    ],
+    "skills": [
+      {
+        "id": 885,
+        "title": "Business Plan & Lean Canvas Drafting"
+      },
+      {
+        "id": 886,
+        "title": "GST Registration & Return Overview (India)"
+      },
+      {
+        "id": 887,
+        "title": "HSN/SAC Code Lookup Guidance"
+      },
+      {
+        "id": 888,
+        "title": "Tax Invoice & Proforma Drafting"
+      },
+      {
+        "id": 889,
+        "title": "Profit & Loss (P&L) Statement Breakdown"
+      },
+      {
+        "id": 890,
+        "title": "Balance Sheet Structure & Reading"
+      },
+      {
+        "id": 891,
+        "title": "Cash Flow Forecasting (Inflow vs. Outflow)"
+      },
+      {
+        "id": 892,
+        "title": "Break-Even Point Calculation"
+      },
+      {
+        "id": 893,
+        "title": "ROI & ROAS Metric Calculation"
+      },
+      {
+        "id": 894,
+        "title": "Unit Costing & Gross Margin Pricing"
+      },
+      {
+        "id": 895,
+        "title": "Markup vs. Margin Conversion"
+      },
+      {
+        "id": 896,
+        "title": "Overhead & Cost-of-Time Calculation"
+      },
+      {
+        "id": 897,
+        "title": "UPI & Payment Reconciliation Checklists"
+      },
+      {
+        "id": 898,
+        "title": "Vendor Comparison Matrix"
+      },
+      {
+        "id": 899,
+        "title": "Purchase Order (PO) Drafting"
+      },
+      {
+        "id": 900,
+        "title": "SKU Naming & Inventory Categorization"
+      },
+      {
+        "id": 901,
+        "title": "Reorder Point & Safety Stock Formula"
+      },
+      {
+        "id": 902,
+        "title": "COD Return-to-Origin (RTO) Reduction"
+      },
+      {
+        "id": 903,
+        "title": "E-Commerce Marketplace Fee Estimation"
+      },
+      {
+        "id": 904,
+        "title": "Packaging & Shipping Cost Optimization"
+      },
+      {
+        "id": 905,
+        "title": "Brand Positioning & Target Audience Mapping"
+      },
+      {
+        "id": 906,
+        "title": "Competitor SWOT Analysis"
+      },
+      {
+        "id": 907,
+        "title": "Social Media Content Calendar"
+      },
+      {
+        "id": 908,
+        "title": "Instagram/YouTube Hook & Script Writing"
+      },
+      {
+        "id": 909,
+        "title": "WhatsApp Business Catalog Optimization"
+      },
+      {
+        "id": 910,
+        "title": "Customer Retention & Loyalty Loops"
+      },
+      {
+        "id": 911,
+        "title": "Personal Monthly Budget (50/30/20)"
+      },
+      {
+        "id": 912,
+        "title": "Emergency Fund Sizing Calculation"
+      },
+      {
+        "id": 913,
+        "title": "SIP & Compound Interest Projection"
+      },
+      {
+        "id": 914,
+        "title": "Loan EMI & Prepayment Savings Calc"
+      },
+      {
+        "id": 915,
+        "title": "Credit Score Improvement Checklist"
+      },
+      {
+        "id": 916,
+        "title": "Insurance Coverage Gap Awareness"
+      },
+      {
+        "id": 917,
+        "title": "Old vs. New Tax Regime Comparison (India)"
+      },
+      {
+        "id": 918,
+        "title": "Section 80C/80D Awareness Overview"
+      },
+      {
+        "id": 919,
+        "title": "Expense Categorization & Leak Audit"
+      },
+      {
+        "id": 920,
+        "title": "Side-Hustle Profitability Check"
+      },
+      {
+        "id": 921,
+        "title": "Freelance Rate & Contract Terms Drafting"
+      },
+      {
+        "id": 922,
+        "title": "Payment Milestone Structuring"
+      },
+      {
+        "id": 923,
+        "title": "Legal Agreement Checklist (NDA/SLA)"
+      },
+      {
+        "id": 924,
+        "title": "Trademark & Domain Name Brainstorming"
+      },
+      {
+        "id": 925,
+        "title": "Pitch Deck Outline Generation"
+      },
+      {
+        "id": 926,
+        "title": "Fundraising Runway Calculation"
+      },
+      {
+        "id": 927,
+        "title": "Customer Feedback Survey Analysis"
+      },
+      {
+        "id": 928,
+        "title": "Seasonal Demand Planning"
+      },
+      {
+        "id": 929,
+        "title": "Supplier Credit Terms Evaluation"
+      },
+      {
+        "id": 930,
+        "title": "Bookkeeping Chart of Accounts Setup"
+      },
+      {
+        "id": 931,
+        "title": "Audit Preparation Document Checklist"
+      },
+      {
+        "id": 932,
+        "title": "Financial Goal Timeline Mapping"
+      },
+      {
+        "id": 933,
+        "title": "Debt Snowball vs. Avalanche Planning"
+      },
+      {
+        "id": 934,
+        "title": "Salary Slip & Deduction Breakdown"
+      },
+      {
+        "id": 935,
+        "title": "Retirement Corpus Rough Estimator"
+      },
+      {
+        "id": 936,
+        "title": "Business KPI Weekly Scorecard"
+      }
+    ]
+  },
+  {
+    "id": "manufacturing_vmc",
+    "name": "Manufacturing, VMC/CNC & Industrial Ops",
+    "range": "0937-0988",
+    "channels": [
+      "chat",
+      "voice"
+    ],
+    "skills": [
+      {
+        "id": 937,
+        "title": "G-Code Basic Interpretation (G00/G01/G02/G03)"
+      },
+      {
+        "id": 938,
+        "title": "M-Code Reference & Safety (M03/M05/M06/M08)"
+      },
+      {
+        "id": 939,
+        "title": "Work Offset Explanation (G54–G59)"
+      },
+      {
+        "id": 940,
+        "title": "Tool Length & Diameter Offset Awareness"
+      },
+      {
+        "id": 941,
+        "title": "Feeds & Speeds Calculation (RPM, mm/min)"
+      },
+      {
+        "id": 942,
+        "title": "Surface Speed (Vc) & Chipload Formulas"
+      },
+      {
+        "id": 943,
+        "title": "Cycle Time Estimation"
+      },
+      {
+        "id": 944,
+        "title": "Blueprint & GD&T Symbol Explanation"
+      },
+      {
+        "id": 945,
+        "title": "Tolerance Stack-Up Checking"
+      },
+      {
+        "id": 946,
+        "title": "Micrometer & Vernier Reading Guide"
+      },
+      {
+        "id": 947,
+        "title": "Surface Finish (Ra) Spec Understanding"
+      },
+      {
+        "id": 948,
+        "title": "Material Machinability Overview (Al/MS/SS)"
+      },
+      {
+        "id": 949,
+        "title": "Coolant Concentration & Maintenance Tips"
+      },
+      {
+        "id": 950,
+        "title": "Tool Wear & Chattering Diagnosis"
+      },
+      {
+        "id": 951,
+        "title": "Fixture & Clamping Safety Checklist"
+      },
+      {
+        "id": 952,
+        "title": "Dry-Run & Single-Block Verification"
+      },
+      {
+        "id": 953,
+        "title": "Zero-Return & Homing Sequence Checks"
+      },
+      {
+        "id": 954,
+        "title": "Alarm Code Troubleshooting Prompts"
+      },
+      {
+        "id": 955,
+        "title": "Preventive Maintenance Scheduling"
+      },
+      {
+        "id": 956,
+        "title": "5S Workplace Organization Checklist"
+      },
+      {
+        "id": 957,
+        "title": "Kaizen Continuous Improvement Ideas"
+      },
+      {
+        "id": 958,
+        "title": "First-Article Inspection (FAI) Sheets"
+      },
+      {
+        "id": 959,
+        "title": "SPC (Statistical Process Control) Basics"
+      },
+      {
+        "id": 960,
+        "title": "Scrap & Rework Root-Cause Logging"
+      },
+      {
+        "id": 961,
+        "title": "Shift Handover Production Summary"
+      },
+      {
+        "id": 962,
+        "title": "PPE & Shop-Floor Safety Reminders"
+      },
+      {
+        "id": 963,
+        "title": "Emergency Stop & Lockout/Tagout Rules"
+      },
+      {
+        "id": 964,
+        "title": "Raw Material Stock Reconciliation"
+      },
+      {
+        "id": 965,
+        "title": "Job Card & Traveler Documentation"
+      },
+      {
+        "id": 966,
+        "title": "OEE (Overall Equipment Effectiveness) Calc"
+      },
+      {
+        "id": 967,
+        "title": "Batch Traceability & Lot Numbering"
+      },
+      {
+        "id": 968,
+        "title": "Tool Inventory & Reorder Tracking"
+      },
+      {
+        "id": 969,
+        "title": "Deburring & Finishing Quality Checks"
+      },
+      {
+        "id": 970,
+        "title": "Thread Pitch & Tap Drill Chart Calc"
+      },
+      {
+        "id": 971,
+        "title": "Chamfer & Fillet Dimension Checks"
+      },
+      {
+        "id": 972,
+        "title": "Chip Evacuation Best Practices"
+      },
+      {
+        "id": 973,
+        "title": "Spindle Warm-Up Routine Reminders"
+      },
+      {
+        "id": 974,
+        "title": "Air Pressure & Hydraulic Level Checks"
+      },
+      {
+        "id": 975,
+        "title": "Noise & Vibration Anomaly Reporting"
+      },
+      {
+        "id": 976,
+        "title": "NCR (Non-Conformance Report) Drafting"
+      },
+      {
+        "id": 977,
+        "title": "Operator Training Quick-Ref Cards"
+      },
+      {
+        "id": 978,
+        "title": "ISO 9001 Quality Documentation Basics"
+      },
+      {
+        "id": 979,
+        "title": "Lean Waste (TIMWOOD) Identification"
+      },
+      {
+        "id": 980,
+        "title": "Cycle Optimization Trade-offs"
+      },
+      {
+        "id": 981,
+        "title": "Insert Grade Selection Basics"
+      },
+      {
+        "id": 982,
+        "title": "Datum Reference Frame Explanation"
+      },
+      {
+        "id": 983,
+        "title": "Calibration Due-Date Tracking"
+      },
+      {
+        "id": 984,
+        "title": "Energy-Saving Idle Shutdown Checks"
+      },
+      {
+        "id": 985,
+        "title": "Sub-Vendor Machining Quote Review"
+      },
+      {
+        "id": 986,
+        "title": "Dispatch & Packing Quality Sign-off"
+      },
+      {
+        "id": 987,
+        "title": "Floor Layout & Workflow Mapping"
+      },
+      {
+        "id": 988,
+        "title": "Daily Production Target Variance Alert"
+      }
+    ]
+  },
+  {
+    "id": "research_life",
+    "name": "Research, Learning, Productivity & Daily Life",
+    "range": "0989-1040",
+    "channels": [
+      "chat",
+      "voice",
+      "messaging",
+      "whatsapp"
+    ],
+    "skills": [
+      {
+        "id": 989,
+        "title": "Deep-Dive Literature & Topic Synthesis"
+      },
+      {
+        "id": 990,
+        "title": "Fact-Checking & Cross-Source Verification"
+      },
+      {
+        "id": 991,
+        "title": "Citation & Bibliography Formatting"
+      },
+      {
+        "id": 992,
+        "title": "Study Plan & Exam Revision Timetable"
+      },
+      {
+        "id": 993,
+        "title": "Active Recall & Flashcard Generation"
+      },
+      {
+        "id": 994,
+        "title": "Spaced Repetition Scheduling"
+      },
+      {
+        "id": 995,
+        "title": "Feynman Technique Concept Breakdown"
+      },
+      {
+        "id": 996,
+        "title": "Essay & Report Outlining"
+      },
+      {
+        "id": 997,
+        "title": "Grammar, Spelling & Style Proofreading"
+      },
+      {
+        "id": 998,
+        "title": "Bilingual Translation (Hindi/English/Hinglish)"
+      },
+      {
+        "id": 999,
+        "title": "Resume & CV Bullet Optimization"
+      },
+      {
+        "id": 1000,
+        "title": "ATS Keyword Alignment Check"
+      },
+      {
+        "id": 1001,
+        "title": "Cover Letter Tailoring"
+      },
+      {
+        "id": 1002,
+        "title": "Mock Interview Q&A Practice"
+      },
+      {
+        "id": 1003,
+        "title": "STAR Method Answer Framing"
+      },
+      {
+        "id": 1004,
+        "title": "Typing Speed & Accuracy Drill Tips"
+      },
+      {
+        "id": 1005,
+        "title": "Pomodoro & Deep-Work Block Planning"
+      },
+      {
+        "id": 1006,
+        "title": "Procrastination Breaker (2-Minute Rule)"
+      },
+      {
+        "id": 1007,
+        "title": "Weekly Reflection & Journaling Prompts"
+      },
+      {
+        "id": 1008,
+        "title": "Eisenhower Matrix Task Sorting"
+      },
+      {
+        "id": 1009,
+        "title": "Mind-Map Text Hierarchy Generation"
+      },
+      {
+        "id": 1010,
+        "title": "Book Summary & Key Takeaways"
+      },
+      {
+        "id": 1011,
+        "title": "YouTube Video Transcript Digest"
+      },
+      {
+        "id": 1012,
+        "title": "Podcast Key-Point Extraction"
+      },
+      {
+        "id": 1013,
+        "title": "Comparison Buying Research (Specs vs. Price)"
+      },
+      {
+        "id": 1014,
+        "title": "Warranty & Service Center Checklist"
+      },
+      {
+        "id": 1015,
+        "title": "Indian Rail/Flight Travel Checklist"
+      },
+      {
+        "id": 1016,
+        "title": "Local Route & Commute Buffer Planning"
+      },
+      {
+        "id": 1017,
+        "title": "Hotel & Stay Comparison Criteria"
+      },
+      {
+        "id": 1018,
+        "title": "Basic First-Aid & Emergency Numbers (112/108)"
+      },
+      {
+        "id": 1019,
+        "title": "Home/Room Maintenance Checklists"
+      },
+      {
+        "id": 1020,
+        "title": "Quick Healthy Meal Ideas (Budget-Friendly)"
+      },
+      {
+        "id": 1021,
+        "title": "Water & Sleep Routine Reminders"
+      },
+      {
+        "id": 1022,
+        "title": "Ergonomics & Posture Break Prompts"
+      },
+      {
+        "id": 1023,
+        "title": "Eye-Strain 20-20-20 Rule Reminders"
+      },
+      {
+        "id": 1024,
+        "title": "Simple Home Workout Structuring"
+      },
+      {
+        "id": 1025,
+        "title": "Gift & Celebration Planning Ideas"
+      },
+      {
+        "id": 1026,
+        "title": "Family Budget & Festival Planning"
+      },
+      {
+        "id": 1027,
+        "title": "Government Document Checklist (India)"
+      },
+      {
+        "id": 1028,
+        "title": "Online Form Error Prevention Tips"
+      },
+      {
+        "id": 1029,
+        "title": "Complaint/Grievance Letter Drafting (CPGRAMS/Bank)"
+      },
+      {
+        "id": 1030,
+        "title": "RTI Application Structure Overview"
+      },
+      {
+        "id": 1031,
+        "title": "Consumer Rights Awareness (India)"
+      },
+      {
+        "id": 1032,
+        "title": "Scam-Safe Online Shopping Checklist"
+      },
+      {
+        "id": 1033,
+        "title": "SIM Porting & Telecom Plan Comparison"
+      },
+      {
+        "id": 1034,
+        "title": "Digital Declutter & Photo Backup Guide"
+      },
+      {
+        "id": 1035,
+        "title": "Public Speaking & Presentation Scripting"
+      },
+      {
+        "id": 1036,
+        "title": "Slide Deck Outline Structuring"
+      },
+      {
+        "id": 1037,
+        "title": "Creative Brainstorming (SCAMPER)"
+      },
+      {
+        "id": 1038,
+        "title": "Decision Journal & Outcome Review"
+      },
+      {
+        "id": 1039,
+        "title": "Personal Skill-Roadmap Progression"
+      },
+      {
+        "id": 1040,
+        "title": "Quarterly Life & Career Audit"
+      }
+    ]
+  }
+]

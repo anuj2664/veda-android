@@ -20,6 +20,7 @@ import com.friday.jarvis2.ai.FemaleVoiceHelper
 import com.friday.jarvis2.ai.GeminiHelper
 import com.friday.jarvis2.ai.PendingAction
 import com.friday.jarvis2.ai.QuickReplyEngine
+import com.friday.jarvis2.ai.SpeakerVerifier
 import com.friday.jarvis2.data.JarvisPreferences
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -28,6 +29,7 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.util.Locale
 
 class JarvisCoreService : Service() {
@@ -37,15 +39,19 @@ class JarvisCoreService : Service() {
 
     private lateinit var prefs: JarvisPreferences
     private lateinit var gemini: GeminiHelper
+    private lateinit var speakerVerifier: SpeakerVerifier
     private var speechRecognizer: SpeechRecognizer? = null
     private var femaleVoice: FemaleVoiceHelper? = null
     private var isAwaitingCommand = false
     private var pendingAction: PendingAction? = null
+    private var ownerVerifiedUntilMs: Long = 0L
+    private var isGateRunning = false
 
     override fun onCreate() {
         super.onCreate()
         prefs = JarvisPreferences(this)
         gemini = GeminiHelper(this)
+        speakerVerifier = SpeakerVerifier(this)
         femaleVoice = FemaleVoiceHelper(this)
 
         startForegroundSafely()
@@ -142,6 +148,35 @@ class JarvisCoreService : Service() {
 
     private fun startSpeechCycle() {
         if (!prefs.voiceControlEnabled) return
+
+        // When Owner Voice Lock is ON and enrolled, verify speaker identity BEFORE waking SpeechRecognizer.
+        // Background noise and other people's voices are completely ignored right here.
+        val lockActive = prefs.ownerVoiceLockEnabled && speakerVerifier.isEnrolled()
+        val now = System.currentTimeMillis()
+        if (lockActive && now >= ownerVerifiedUntilMs && !isAwaitingCommand) {
+            if (isGateRunning) return
+            isGateRunning = true
+            scope.launch {
+                val check = withContext(Dispatchers.IO) {
+                    speakerVerifier.checkLiveWindowForOwner(windowMs = 1600L)
+                }
+                isGateRunning = false
+                if (!prefs.voiceControlEnabled) return@launch
+                if (check.confirmed) {
+                    ownerVerifiedUntilMs = System.currentTimeMillis() + 9000L
+                    launchSpeechRecognizer()
+                } else {
+                    // Outside voice or room noise ignored silently — re-check gate
+                    scheduleNextListen(220L)
+                }
+            }
+            return
+        }
+
+        launchSpeechRecognizer()
+    }
+
+    private fun launchSpeechRecognizer() {
         mainHandler.post {
             try {
                 val recognizerIntent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {

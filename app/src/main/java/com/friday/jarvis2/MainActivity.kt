@@ -25,10 +25,13 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -43,6 +46,7 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.OutlinedButton
@@ -61,10 +65,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
@@ -180,7 +187,12 @@ private fun JarvisRootApp(viewModel: JarvisViewModel) {
                         onUpdateDelay = viewModel::updateDelaySeconds,
                         onSelectModel = viewModel::selectModel,
                         onRefreshModels = { viewModel.refreshModels() },
-                        onVerifyKey = { key -> viewModel.verifyAndSaveApiKey(key, uiState.selectedModel) {} }
+                        onVerifyKey = { key -> viewModel.verifyAndSaveApiKey(key, uiState.selectedModel) {} },
+                        onToggleVoiceLock = viewModel::toggleOwnerVoiceLock,
+                        onUpdateVoiceThreshold = viewModel::updateOwnerVoiceThreshold,
+                        onEnrollVoice = viewModel::enrollOwnerVoiceSample,
+                        onTestVoice = viewModel::testOwnerVoice,
+                        onResetVoice = viewModel::resetOwnerVoiceprint
                     )
                 }
             }
@@ -190,28 +202,54 @@ private fun JarvisRootApp(viewModel: JarvisViewModel) {
 
 @Composable
 private fun SplashScreen() {
-    Column(
+    Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(JarvisColors.VoidBg),
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally
+            .background(
+                Brush.radialGradient(
+                    colors = listOf(Color(0xFF0C2A47), Color(0xFF060E1D), JarvisColors.VoidBg),
+                    radius = 900f
+                )
+            ),
+        contentAlignment = Alignment.Center
     ) {
-        ArcReactorOrb(state = OrbState.THINKING, size = 210.dp)
-        Spacer(modifier = Modifier.height(28.dp))
-        Text(
-            text = "INITIALIZING JARVIS 2.0...",
-            color = JarvisColors.ArcCyan,
-            fontSize = 20.sp,
-            fontWeight = FontWeight.SemiBold,
-            letterSpacing = 2.sp
-        )
-        Spacer(modifier = Modifier.height(8.dp))
-        Text(
-            text = "Created by Friday | Powered by Google Cloud",
-            color = JarvisColors.TextMuted,
-            fontSize = 13.sp
-        )
+        Column(
+            modifier = Modifier.padding(horizontal = 32.dp),
+            verticalArrangement = Arrangement.Center,
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            ArcReactorOrb(state = OrbState.THINKING, size = 220.dp)
+            Spacer(modifier = Modifier.height(30.dp))
+            Text(
+                text = "VEDA",
+                color = Color(0xFFE0F7FF),
+                fontSize = 36.sp,
+                fontWeight = FontWeight.Bold,
+                letterSpacing = 10.sp
+            )
+            Spacer(modifier = Modifier.height(8.dp))
+            Text(
+                text = "Your 24/7 Personal AI Assistant",
+                color = JarvisColors.IceBlue.copy(alpha = 0.85f),
+                fontSize = 14.sp,
+                letterSpacing = 0.8.sp
+            )
+            Spacer(modifier = Modifier.height(28.dp))
+            LinearProgressIndicator(
+                modifier = Modifier
+                    .width(180.dp)
+                    .height(4.dp)
+                    .clip(CircleShape),
+                color = JarvisColors.ArcCyan,
+                trackColor = Color(0xFF10233D)
+            )
+            Spacer(modifier = Modifier.height(14.dp))
+            Text(
+                text = "Initializing voice core...",
+                color = JarvisColors.TextMuted,
+                fontSize = 12.sp
+            )
+        }
     }
 }
 
@@ -427,40 +465,132 @@ private fun DashboardScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
+            .background(
+                Brush.verticalGradient(
+                    colors = listOf(Color(0xFF071528), JarvisColors.VoidBg)
+                )
+            )
             .verticalScroll(rememberScrollState())
-            .padding(20.dp),
+            .padding(horizontal = 18.dp, vertical = 16.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Text("Veda", color = JarvisColors.TextPrimary, fontSize = 24.sp, fontWeight = FontWeight.Bold)
-        Text("Say 'Veda' anytime · 24/7 Active Assistant", color = JarvisColors.TextMuted, fontSize = 12.sp)
+        // Top Header Bar
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(JarvisColors.GlassSurface, RoundedCornerShape(16.dp))
+                .border(1.dp, JarvisColors.CyanBorder, RoundedCornerShape(16.dp))
+                .padding(horizontal = 16.dp, vertical = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Column {
+                Text(
+                    text = "VEDA",
+                    color = Color(0xFFE0F7FF),
+                    fontSize = 20.sp,
+                    fontWeight = FontWeight.Bold,
+                    letterSpacing = 4.sp
+                )
+                Text(
+                    text = state.selectedModel,
+                    color = JarvisColors.TextMuted,
+                    fontSize = 11.sp
+                )
+            }
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier
+                    .background(
+                        if (coreRunning) Color(0xFF063A2B) else Color(0xFF2B210B),
+                        CircleShape
+                    )
+                    .padding(horizontal = 10.dp, vertical = 5.dp)
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(7.dp)
+                        .clip(CircleShape)
+                        .background(if (coreRunning) JarvisColors.EmeraldOk else JarvisColors.AmberWarn)
+                )
+                Spacer(modifier = Modifier.width(6.dp))
+                Text(
+                    text = if (coreRunning) "24/7 ACTIVE" else "STANDBY",
+                    color = if (coreRunning) JarvisColors.EmeraldOk else JarvisColors.AmberWarn,
+                    fontSize = 10.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    letterSpacing = 0.8.sp
+                )
+            }
+        }
+
         Spacer(modifier = Modifier.height(14.dp))
 
-        ArcReactorOrb(state = state.orbState, size = 180.dp)
-        Spacer(modifier = Modifier.height(10.dp))
-        Text(
-            text = state.lastAssistantReply,
-            color = JarvisColors.IceBlue,
-            fontSize = 13.sp,
-            modifier = Modifier.padding(horizontal = 8.dp)
-        )
+        // Hero Arc Reactor Card + Speech Output
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(
+                    Brush.radialGradient(
+                        colors = listOf(Color(0xFF0B2540), Color(0xFF071324)),
+                        radius = 480f
+                    ),
+                    RoundedCornerShape(22.dp)
+                )
+                .border(1.dp, JarvisColors.CyanBorder, RoundedCornerShape(22.dp))
+                .padding(horizontal = 16.dp, vertical = 18.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            ArcReactorOrb(state = state.orbState, size = 178.dp)
+            Spacer(modifier = Modifier.height(10.dp))
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(Color(0xFF050E1C), RoundedCornerShape(14.dp))
+                    .border(1.dp, Color(0x2838BDF8), RoundedCornerShape(14.dp))
+                    .padding(horizontal = 14.dp, vertical = 11.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    text = state.lastAssistantReply,
+                    color = JarvisColors.IceBlue,
+                    fontSize = 13.sp,
+                    textAlign = TextAlign.Center
+                )
+            }
+            Spacer(modifier = Modifier.height(6.dp))
+            Text(
+                text = "Say 'Veda' anytime for instant response",
+                color = JarvisColors.TextMuted,
+                fontSize = 11.sp
+            )
+        }
 
         if (state.pendingAction != null) {
-            Spacer(modifier = Modifier.height(10.dp))
+            Spacer(modifier = Modifier.height(12.dp))
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(JarvisColors.GlassSurface, RoundedCornerShape(14.dp))
-                    .border(1.dp, JarvisColors.AmberWarn, RoundedCornerShape(14.dp))
-                    .padding(12.dp)
+                    .background(Color(0xFF1F1607), RoundedCornerShape(16.dp))
+                    .border(1.dp, JarvisColors.AmberWarn, RoundedCornerShape(16.dp))
+                    .padding(14.dp)
             ) {
+                Text(
+                    text = "CONFIRMATION REQUIRED",
+                    color = JarvisColors.AmberWarn,
+                    fontSize = 10.sp,
+                    fontWeight = FontWeight.Bold,
+                    letterSpacing = 1.2.sp
+                )
+                Spacer(modifier = Modifier.height(4.dp))
                 Text(state.pendingAction.promptText, color = JarvisColors.TextPrimary, fontSize = 13.sp)
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(10.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Button(
                         onClick = onConfirmPending,
                         colors = ButtonDefaults.buttonColors(containerColor = JarvisColors.ArcCyan)
                     ) {
-                        Text("Confirm", color = Color(0xFF020617))
+                        Text("Confirm", color = Color(0xFF020617), fontWeight = FontWeight.SemiBold)
                     }
                     OutlinedButton(onClick = onCancelPending) {
                         Text("Cancel", color = JarvisColors.AmberWarn)
@@ -469,35 +599,51 @@ private fun DashboardScreen(
             }
         }
 
-        Spacer(modifier = Modifier.height(10.dp))
+        Spacer(modifier = Modifier.height(12.dp))
+
+        // Self-Learning & 24/7 Action Strip
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            OutlinedButton(onClick = onGoodFeedback) {
+            OutlinedButton(
+                onClick = onGoodFeedback,
+                modifier = Modifier.weight(1f)
+            ) {
                 Text(
-                    if (state.accuracyPercent != null) "Good (${state.accuracyPercent}%)" else "Good",
+                    if (state.accuracyPercent != null) "Good ${state.accuracyPercent}%" else "Good",
                     color = JarvisColors.EmeraldOk,
                     fontSize = 11.sp
                 )
             }
-            OutlinedButton(onClick = { showTeachBox = !showTeachBox }) {
-                Text("Teach Fix (${state.learnedRulesCount})", color = JarvisColors.ArcCyan, fontSize = 11.sp)
+            OutlinedButton(
+                onClick = { showTeachBox = !showTeachBox },
+                modifier = Modifier.weight(1f)
+            ) {
+                Text("Teach (${state.learnedRulesCount})", color = JarvisColors.ArcCyan, fontSize = 11.sp)
             }
             if (!coreRunning) {
                 Button(
                     onClick = onStartCore,
-                    colors = ButtonDefaults.buttonColors(containerColor = JarvisColors.ArcCyan)
+                    colors = ButtonDefaults.buttonColors(containerColor = JarvisColors.ArcCyan),
+                    modifier = Modifier.weight(1f)
                 ) {
-                    Text("Start 24/7", color = Color(0xFF020617), fontSize = 11.sp)
+                    Text("Start 24/7", color = Color(0xFF020617), fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
                 }
             }
         }
 
         if (showTeachBox) {
             Spacer(modifier = Modifier.height(8.dp))
-            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(JarvisColors.GlassSurface, RoundedCornerShape(14.dp))
+                    .border(1.dp, JarvisColors.CyanBorder, RoundedCornerShape(14.dp))
+                    .padding(horizontal = 10.dp, vertical = 6.dp)
+            ) {
                 OutlinedTextField(
                     value = teachText,
                     onValueChange = { teachText = it },
@@ -520,35 +666,48 @@ private fun DashboardScreen(
         Spacer(modifier = Modifier.height(14.dp))
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             StatusBox("Gemini", if (state.geminiConnected) "Online" else "Offline", Modifier.weight(1f))
-            StatusBox("24/7 Core", if (coreRunning) "Active" else "Standby", Modifier.weight(1f))
+            StatusBox("Core", if (coreRunning) "Active" else "Standby", Modifier.weight(1f))
             StatusBox("Auto-Call", if (state.autoAnswerCalls) "ON" else "OFF", Modifier.weight(1f))
         }
 
-        Spacer(modifier = Modifier.height(14.dp))
+        Spacer(modifier = Modifier.height(12.dp))
         ToggleRow("Voice Control ('Veda')", state.voiceControl, onToggleVoice)
         Spacer(modifier = Modifier.height(8.dp))
         ToggleRow("Auto-Answer Calls", state.autoAnswerCalls, onToggleAutoAnswer)
         Spacer(modifier = Modifier.height(8.dp))
         ToggleRow("WhatsApp Smart Reply", state.whatsappReply, onToggleWhatsapp)
 
-        Spacer(modifier = Modifier.height(16.dp))
-        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
+        Spacer(modifier = Modifier.height(14.dp))
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(JarvisColors.GlassSurface, RoundedCornerShape(18.dp))
+                .border(1.dp, JarvisColors.CyanBorder, RoundedCornerShape(18.dp))
+                .padding(horizontal = 10.dp, vertical = 6.dp)
+        ) {
             OutlinedTextField(
                 value = inputText,
                 onValueChange = { inputText = it },
-                placeholder = { Text("Say 'Veda' or give command...") },
+                placeholder = { Text("Say 'Veda' or type command...") },
                 singleLine = true,
                 modifier = Modifier.weight(1f)
             )
+            Spacer(modifier = Modifier.width(6.dp))
             IconButton(
                 onClick = {
                     onSendCommand(inputText)
                     inputText = ""
-                }
+                },
+                modifier = Modifier
+                    .size(44.dp)
+                    .clip(CircleShape)
+                    .background(JarvisColors.ArcCyan)
             ) {
-                Icon(Icons.Default.Send, contentDescription = "Send", tint = JarvisColors.ArcCyan)
+                Icon(Icons.Default.Send, contentDescription = "Send", tint = Color(0xFF020617))
             }
         }
+        Spacer(modifier = Modifier.height(12.dp))
     }
 }
 
@@ -620,7 +779,12 @@ private fun SettingsScreen(
     onUpdateDelay: (Int) -> Unit,
     onSelectModel: (String) -> Unit,
     onRefreshModels: () -> Unit,
-    onVerifyKey: (String) -> Unit
+    onVerifyKey: (String) -> Unit,
+    onToggleVoiceLock: (Boolean) -> Unit,
+    onUpdateVoiceThreshold: (Int) -> Unit,
+    onEnrollVoice: () -> Unit,
+    onTestVoice: () -> Unit,
+    onResetVoice: () -> Unit
 ) {
     var keyDraft by remember { mutableStateOf(initialKey) }
     var customModelDraft by remember(state.selectedModel) { mutableStateOf(state.selectedModel) }
@@ -674,6 +838,59 @@ private fun SettingsScreen(
                 ) {
                     Text(if (state.loadingModels) "Loading..." else "Fetch Live Models", color = JarvisColors.ArcCyan)
                 }
+            }
+        }
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(JarvisColors.GlassSurface, RoundedCornerShape(14.dp))
+                .border(1.dp, JarvisColors.CyanBorder, RoundedCornerShape(14.dp))
+                .padding(16.dp)
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text("Owner Voice Lock (Awaaz Pehchan)", color = JarvisColors.TextPrimary, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                    Text("Pehle aapki awaaz confirm karegi; baahar ki awaaz ignore karegi.", color = JarvisColors.IceBlue, fontSize = 11.sp)
+                }
+                Switch(checked = state.ownerVoiceLockEnabled, onCheckedChange = onToggleVoiceLock)
+            }
+            Spacer(modifier = Modifier.height(10.dp))
+            Text("Match Strictness: ${state.ownerVoiceThreshold}%", color = JarvisColors.TextPrimary, fontSize = 12.sp)
+            Slider(
+                value = state.ownerVoiceThreshold.toFloat(),
+                onValueChange = { onUpdateVoiceThreshold(it.toInt()) },
+                valueRange = 55f..90f
+            )
+            Spacer(modifier = Modifier.height(6.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Button(
+                    onClick = onEnrollVoice,
+                    enabled = !state.ownerVoiceBusy,
+                    colors = ButtonDefaults.buttonColors(containerColor = JarvisColors.ArcCyan)
+                ) {
+                    Text(
+                        if (state.ownerVoiceEnrolled) "Re-Enroll (${state.ownerEnrollProgress}/3)"
+                        else "Enroll Voice (${state.ownerEnrollProgress}/3)",
+                        color = Color(0xFF020617),
+                        fontSize = 12.sp
+                    )
+                }
+                if (state.ownerVoiceEnrolled) {
+                    OutlinedButton(onClick = onTestVoice, enabled = !state.ownerVoiceBusy) {
+                        Text("Test", color = JarvisColors.ArcCyan, fontSize = 12.sp)
+                    }
+                    OutlinedButton(onClick = onResetVoice, enabled = !state.ownerVoiceBusy) {
+                        Text("Reset", color = JarvisColors.AmberWarn, fontSize = 12.sp)
+                    }
+                }
+            }
+            if (state.ownerVoiceStatus.isNotBlank()) {
+                Spacer(modifier = Modifier.height(8.dp))
+                Text(state.ownerVoiceStatus, color = JarvisColors.IceBlue, fontSize = 12.sp)
             }
         }
         Column(

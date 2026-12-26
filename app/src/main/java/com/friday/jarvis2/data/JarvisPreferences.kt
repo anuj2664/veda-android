@@ -58,6 +58,18 @@ class JarvisPreferences(context: Context) {
         get() = prefs.getString(KEY_SELECTED_MODEL, DEFAULT_MODEL).orEmpty().ifBlank { DEFAULT_MODEL }
         set(value) = prefs.edit().putString(KEY_SELECTED_MODEL, value.trim().removePrefix("models/").ifBlank { DEFAULT_MODEL }).apply()
 
+    var ownerVoiceLockEnabled: Boolean
+        get() = prefs.getBoolean(KEY_OWNER_VOICE_LOCK, true)
+        set(value) = prefs.edit().putBoolean(KEY_OWNER_VOICE_LOCK, value).apply()
+
+    var ownerVoiceThreshold: Int
+        get() = prefs.getInt(KEY_OWNER_VOICE_THRESHOLD, 72).coerceIn(55, 90)
+        set(value) = prefs.edit().putInt(KEY_OWNER_VOICE_THRESHOLD, value.coerceIn(55, 90)).apply()
+
+    var ownerVoiceprintJson: String
+        get() = prefs.getString(KEY_OWNER_VOICEPRINT, "").orEmpty()
+        set(value) = prefs.edit().putString(KEY_OWNER_VOICEPRINT, value).apply()
+
     companion object {
         const val DEFAULT_MODEL = "gemini-3.5-flash-lite"
         private const val FILE_NAME = "jarvis_secure_prefs"
@@ -70,5 +82,8 @@ class JarvisPreferences(context: Context) {
         private const val KEY_ANSWER_DELAY = "auto_answer_delay_sec"
         private const val KEY_LANGUAGE = "preferred_language"
         private const val KEY_SELECTED_MODEL = "selected_gemini_model"
+        private const val KEY_OWNER_VOICE_LOCK = "owner_voice_lock_enabled"
+        private const val KEY_OWNER_VOICE_THRESHOLD = "owner_voice_threshold"
+        private const val KEY_OWNER_VOICEPRINT = "owner_voiceprint_json"
     }
 }
